@@ -1,12 +1,27 @@
 {
  "name": "Built-in YouTube channel videos",
- "updated": "2026-11-28T17:38:24.767Z",
+ "updated": "2026-11-30T22:41:49.183Z",
  "source": "YouTube Data API",
  "channels": {
   "@Hungrybear9562": {
    "list": "UUTyFi_QGObn2xEzasG_zR8Q",
    "title": "Yosemitebear62",
    "videos": [
+    {
+     "id": "Oy1WCNaTnHA",
+     "title": "Kevin Irene Firewood Help 11 18",
+     "dur": 89
+    },
+    {
+     "id": "gnzzO_QCkM0",
+     "title": "Eva Feeding Fire",
+     "dur": 66
+    },
+    {
+     "id": "chYOBAspGYo",
+     "title": "Front Yard One Take 11 29 16",
+     "dur": 2276
+    },
     {
      "id": "3xsFAsDaovE",
      "title": "Belgium Eva Interview 11 27 16",
