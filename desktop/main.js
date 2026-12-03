@@ -83,7 +83,7 @@ function setupUpdates() {
         if (r.response !== 0) return;
         quitting = true;
         await stopServer();
-        autoUpdater.quitAndInstall(false, true);
+        autoUpdater.quitAndInstall(true, true);   // silent: no setup wizard, and the app reopens by itself
       });
   });
   const check = () => autoUpdater.checkForUpdates().catch(() => {});

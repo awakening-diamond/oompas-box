@@ -1,3 +1,10 @@
+## OOMPAS Box 1.4.6
+
+- Channel 62 (Love Canyon) now starts over from **Season 2, Episode 1 at 5:00 pm MST on December 3** (moved from 4:00 pm).
+- Love Canyon has a new animated logo in the corner.
+- Windows: updates install **without the setup window**. When an update is ready, click Restart now and OOMPAS Box
+  updates itself and opens again. (This one update still shows the setup window, one last time.)
+
 ## OOMPAS Box 1.4.5
 
 - Channel 62 (Love Canyon) starts over from **Season 2, Episode 1 ("Soulmate") at 4:00 pm MST on December 3**, then
