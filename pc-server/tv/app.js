@@ -353,7 +353,11 @@ async function playSeries(first, seq, Y) {
   const subsEl = $('#subs');
   const pieceStart = pc => pc.endMs - (pc.cutAt - pc.from) * 1000;
   const startOf = pc => {
-    if (pc.bumper) return Math.max(0, Math.min(pc.cutAt - 5, (clock() - pieceStart(pc)) / 1000));   // takes up the slack
+    if (pc.bumper) {   // a bumper fills its slot (played again if it's short), so join it where it would be
+      const t = Math.max(0, (clock() - pieceStart(pc)) / 1000), len = pc.dur > 0 ? Math.min(pc.dur, pc.cutAt) : pc.cutAt;
+      const at = t % len;
+      return len - at < 3 ? 0 : at;
+    }
     return pc.start - pc.from < 10 ? pc.from : pc.start;                                             // resumes at its break
   };
   const drop = d => { if (!d || !S.ytDecks?.has(d)) return; S.ytDecks.delete(d); try { d.p.destroy(); } catch {} d.wrap.remove(); };
@@ -426,8 +430,13 @@ async function playSeries(first, seq, Y) {
     if (subsEl.textContent !== txt) subsEl.textContent = txt;
     subsEl.hidden = !txt;
     if (switching) return;
+    // A bumper runs until its slot is over: if the video ends first it plays again.
+    if (pc.bumper) {
+      if (clock() >= pc.endMs - 50 || t >= pc.cutAt - 0.05) { advance(); return; }
+      if (st === Y.PlayerState.ENDED) { if (pc.endMs - clock() > 1500) { p.seekTo(0, true); p.playVideo(); } else advance(); return; }
+    }
     // Time to switch: the episode reached its break, or the piece ended.
-    if (t >= pc.cutAt - 0.05 || st === Y.PlayerState.ENDED) { advance(); return; }
+    else if (t >= pc.cutAt - 0.05 || st === Y.PlayerState.ENDED) { advance(); return; }
     // Nobody pauses a TV channel (a covered window, the system): carry on.
     if (st === Y.PlayerState.PAUSED) p.playVideo();
   }, 100);

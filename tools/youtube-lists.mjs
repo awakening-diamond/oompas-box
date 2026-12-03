@@ -53,6 +53,45 @@ for (const handle of handles) {
 }
 
 const old = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
-if (old && JSON.stringify(old.channels) === JSON.stringify(out)) { console.log('No changes.'); process.exit(0); }
-fs.writeFileSync(OUT, JSON.stringify({ name: 'Built-in YouTube channel videos', updated: new Date().toISOString(), source: 'YouTube Data API', channels: out }, null, 1) + '\n');
-console.log('Updated', OUT.pathname);
+if (old && JSON.stringify(old.channels) === JSON.stringify(out)) console.log('No changes to the channel lists.');
+else {
+  fs.writeFileSync(OUT, JSON.stringify({ name: 'Built-in YouTube channel videos', updated: new Date().toISOString(), source: 'YouTube Data API', channels: out }, null, 1) + '\n');
+  console.log('Updated', OUT.pathname);
+}
+
+// Series channels (lineups/series.json) take their bumpers from a playlist (bumpers.list), so bumpers added to it
+// (or taken out) reach every copy of the app.
+const SER = new URL('series.json', DIR);
+const series = JSON.parse(fs.readFileSync(SER, 'utf8'));
+let changed = false;
+for (const c of series.channels) {
+  if (!c.bumpers?.list) continue;
+  const ids = [];
+  let page = '';
+  do {
+    const j = await api('playlistItems', { part: 'contentDetails', playlistId: c.bumpers.list, maxResults: 50, ...(page ? { pageToken: page } : {}) });
+    ids.push(...j.items.map(i => i.contentDetails.videoId));
+    page = j.nextPageToken || '';
+  } while (page && ids.length < 500);
+  const videos = [];
+  for (let i = 0; i < ids.length; i += 50) {
+    const j = await api('videos', { part: 'contentDetails,snippet,status', id: ids.slice(i, i + 50).join(',') });
+    const byId = new Map(j.items.map(v => [v.id, v]));
+    for (const id of ids.slice(i, i + 50)) {
+      const v = byId.get(id);
+      if (!v || v.status.privacyStatus === 'private' || !v.status.embeddable || videos.some(b => b.id === id)) continue;
+      const dur = seconds(v.contentDetails.duration);
+      if (dur >= 2) videos.push({ id, title: v.snippet.title, dur });
+    }
+  }
+  if (!videos.length) { console.log(`::warning::${c.name}: no bumpers can play; keeping the old list`); continue; }
+  if (JSON.stringify(videos) === JSON.stringify(c.bumpers.videos)) continue;
+  c.bumpers.videos = videos;
+  changed = true;
+  console.log(`${c.name}: ${videos.length} bumpers`);
+}
+if (changed) {
+  series.updated = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+  fs.writeFileSync(SER, JSON.stringify(series, null, 1) + '\n');
+  console.log('Updated', SER.pathname);
+} else console.log('No changes to the series bumpers.');

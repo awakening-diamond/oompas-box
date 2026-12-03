@@ -12,17 +12,28 @@ export const validSeries = j => Array.isArray(j?.channels) && j.channels.every(c
   Array.isArray(c.episodes) && c.episodes.length > 0 && c.episodes.every(e => VID.test(e.id) && e.dur > 0 && (!e.breaks || Array.isArray(e.breaks))));
 
 // The schedule of one series channel. Cycle k plays every episode once, in order; cycles differ only in
-// which bumpers play, so their lengths differ a little and are added up from EPOCH (cached).
+// which bumpers play, so their lengths can differ a little and are added up from the start (cached).
+// Bumpers fill a fixed slot (bumpers.slot seconds) when one is set: a shorter one plays again, a longer one is cut.
+// "start": { "at": ISO time, "episode": video id } restarts the schedule there, from that episode; before that
+// time the old schedule runs as it was (cut off at the restart).
 export class SeriesClock {
   constructor(def) {
     this.def = def;
-    this.bumpers = (def.bumpers?.videos || []).filter(b => VID.test(b.id) && b.dur > 0);
-    this.starts = [EPOCH];   // starts[k] = when cycle k begins (ms)
+    this.slot = +def.bumpers?.slot > 0 ? +def.bumpers.slot : 0;
+    this.bumpers = (def.bumpers?.videos || []).filter(b => VID.test(b.id) && (this.slot || b.dur > 0));
+    const at = Date.parse(def.start?.at), off = def.episodes.findIndex(e => e.id === def.start?.episode);
+    this.base = EPOCH; this.off = 0;
+    if (at > EPOCH && off >= 0) {
+      const { start, ...rest } = def;   // the old schedule, as it was (bumpers at their own length)
+      this.before = new SeriesClock({ ...rest, bumpers: rest.bumpers && { ...rest.bumpers, slot: 0 } });
+      this.base = at; this.off = off;
+    }
+    this.starts = [this.base];   // starts[k] = when cycle k begins (ms)
   }
 
   // Episode i as aired in cycle k: its pieces in order ({ videoId, from, to } in seconds of that video).
-  airing(k, i) {
-    const e = this.def.episodes[i], B = this.bumpers;
+  airing(k, slot) {
+    const n = this.def.episodes.length, i = (this.off + slot) % n, e = this.def.episodes[i], B = this.bumpers;
     const cuts = B.length ? (e.breaks || []).map(b => +b.at).filter(a => a > 0 && a < e.dur).sort((a, b) => a - b) : [];
     const segs = [];
     let from = 0, last = -1;
@@ -30,7 +41,7 @@ export class SeriesClock {
       let n = h32(`${this.def.id}|${k}|${i}|${j}`) % B.length;
       if (n === last && B.length > 1) n = (n + 1) % B.length;   // not the same bumper twice in a row
       last = n;
-      segs.push({ videoId: B[n].id, from: 0, to: B[n].dur, bumper: B[n] });
+      segs.push({ videoId: B[n].id, from: 0, to: this.slot || B[n].dur, bumper: B[n] });
     };
     cuts.forEach((at, j) => {
       segs.push({ videoId: e.id, from, to: at, ep: true });
@@ -46,7 +57,7 @@ export class SeriesClock {
 
   // The cycle containing t.
   cycleAt(t) {
-    if (t < EPOCH) return 0;
+    if (t < this.base) return 0;
     while (this.starts.at(-1) <= t) { const k = this.starts.length - 1; this.starts.push(this.starts[k] + this.cycleMs(k)); }
     let lo = 0, hi = this.starts.length - 2;   // starts[hi + 1] > t
     while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (this.starts[mid] <= t) lo = mid; else hi = mid - 1; }
@@ -55,6 +66,12 @@ export class SeriesClock {
 
   // Airings overlapping [from, until), each with its start time.
   *airings(from, until) {
+    if (this.before && from < this.base) {
+      for (const a of this.before.airings(from, Math.min(until, this.base)))
+        yield a.endMs > this.base ? { ...a, endMs: this.base } : a;
+      if (until <= this.base) return;
+      from = this.base;
+    }
     let k = this.cycleAt(from), s = this.starts[k], guard = 0;
     while (s < until && guard++ < 1000) {
       for (let i = 0; i < this.def.episodes.length && s < until; i++) {
@@ -82,10 +99,10 @@ export class SeriesClock {
     for (const a of this.airings(t, t + 1)) {
       let s = a.startMs;
       for (const g of a.segs) {
-        const e = s + (g.to - g.from) * 1000;
+        const e = Math.min(s + (g.to - g.from) * 1000, a.endMs);   // a piece cut off by a restart ends there
         if (t < e) {
-          const out = { videoId: g.videoId, start: g.from + (t - s) / 1000, from: g.from, endMs: Math.round(e), cutAt: g.to,
-                        dur: g.ep ? a.e.dur : g.bumper.dur, title: g.ep ? a.e.title : 'Bumper', epTitle: a.e.title, bumper: !g.ep,
+          const out = { videoId: g.videoId, start: g.from + (t - s) / 1000, from: g.from, endMs: Math.round(e), cutAt: g.from + (e - s) / 1000,
+                        dur: g.ep ? a.e.dur : g.bumper.dur || 0, title: g.ep ? a.e.title : 'Bumper', epTitle: a.e.title, bumper: !g.ep,
                         subs: g.ep && a.e.subs ? `/tv/subs/${a.e.subs}` : '' };
           return out;
         }

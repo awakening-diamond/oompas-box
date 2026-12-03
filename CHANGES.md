@@ -1,3 +1,10 @@
+## OOMPAS Box 1.4.5
+
+- Channel 62 (Love Canyon) starts over from **Season 2, Episode 1 ("Soulmate") at 4:00 pm MST on December 3**, then
+  carries on in order from there.
+- Love Canyon's bumpers each take **50 seconds**: a shorter one plays again until the time is up, a longer one is cut.
+- New bumpers added to the Love Canyon bumper playlist on YouTube show up on the channel by the next day.
+
 ## OOMPAS Box 1.4.4
 
 - The guide shows **what each show is about**. On channel 62 (Love Canyon) the top of the guide shows the episode
