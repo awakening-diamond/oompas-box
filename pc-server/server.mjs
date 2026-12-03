@@ -1707,7 +1707,11 @@ function playInfo(bc, c, q) {
   const w = Math.min(1440, Math.max(320, Number(q.get('w')) || 960)) & ~1;
   const h = Math.min(1080, Math.max(240, Number(q.get('h')) || 720)) & ~1;
   const tune = `/tune/${c.dial}.ts?w=${w}&h=${h}`;
-  if (c.kind === 'youtube') return { mode: 'youtube', ...(bc.youtube.playAt(c, now()) || {}) };
+  if (c.kind === 'youtube') {
+    // ?at=<ms>: what plays at another time (series channels load their next piece ahead); within a day of now.
+    const at = Number(q.get('at')), t = Number.isFinite(at) && Math.abs(at - now()) < 864e5 ? at : now();
+    return { mode: 'youtube', now: now(), ...(bc.youtube.playAt(c, t) || {}) };
+  }
   if (c.kind !== 'iptv') return { mode: 'ts', url: tune, aspect: '4:3' };
   const u = c.iptv.url;
   const opts = { ua: c.iptv.ua, referrer: c.iptv.referrer };
@@ -1719,7 +1723,7 @@ function playInfo(bc, c, q) {
 
 const TV_DIR = path.join(HERE, 'tv');
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-               '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.json': 'application/json', '.ttf': 'font/ttf' };
+               '.png': 'image/png', '.gif': 'image/gif', '.srt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.json': 'application/json', '.ttf': 'font/ttf' };
 function serveTv(res, rel) {
   const file = path.normalize(path.join(TV_DIR, rel || 'index.html'));
   if (!file.startsWith(TV_DIR)) { res.writeHead(403); return res.end(); }

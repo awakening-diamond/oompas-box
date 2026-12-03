@@ -1,3 +1,14 @@
+## OOMPAS Box 1.4.3
+
+- New channel **62: Love Canyon**. All seven episodes play in order, around the clock, with a bumper in each
+  break and between episodes. Press **T** (or CC) for subtitles. The channel has its own logo in the corner.
+- The guide shows **4 channels** at a time instead of 6, so there's room for longer show titles (up to two lines).
+  The panel at the top is taller, with more room for the show's description.
+- The guide **fills a widescreen window** (16:9) instead of leaving black bars at the sides. In a 4:3 window it
+  looks as before.
+- Fix: **Hide YouTube's on-screen extras** works again. YouTube changed its player, so the title, YouTube button,
+  share button and "More videos" were showing again.
+
 ## OOMPAS Box 1.4.2
 
 - Channels keep playing (and keep drawing, for OOMPAS Cast) when the OOMPAS Box window is covered by other windows,

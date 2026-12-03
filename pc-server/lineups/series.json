@@ -1,0 +1,216 @@
+{
+ "name": "Built-in series channels",
+ "about": "Episodes play in order, by the clock. At each break (\"at\", seconds into the episode: the end of a part) a bumper from \"bumpers\" plays, picked at random but the same on every computer. Subtitles are in tv/subs/.",
+ "updated": "2026-12-03T21:01:31Z",
+ "channels": [
+  {
+   "id": "lovecanyon",
+   "name": "Love Canyon",
+   "dial": 62,
+   "bug": "love-canyon.gif",
+   "list": "PLfnoM592izUo",
+   "bumpers": {
+    "list": "PLDmKnT-bSu48",
+    "videos": [
+     {
+      "id": "KmOZc8EP3ws",
+      "title": "Bumper1",
+      "dur": 57
+     },
+     {
+      "id": "oXJHYGAAIyk",
+      "title": "Bumper2",
+      "dur": 51
+     },
+     {
+      "id": "TlxW9Z_Qq9c",
+      "title": "Bumper3",
+      "dur": 55
+     }
+    ]
+   },
+   "episodes": [
+    {
+     "id": "uZFTK6nAaQM",
+     "season": 1,
+     "episode": 1,
+     "title": "Laura's Arrival",
+     "dur": 3702.685,
+     "subs": "love-canyon/s01e01.srt",
+     "breaks": [
+      {
+       "at": 946.967,
+       "part": 2,
+       "name": "Dream woman"
+      },
+      {
+       "at": 1720.6,
+       "part": 3,
+       "name": "The most important thing in my life"
+      },
+      {
+       "at": 2611.7,
+       "part": 4,
+       "name": "Lopsided"
+      }
+     ]
+    },
+    {
+     "id": "dFAXg2BVsbU",
+     "season": 1,
+     "episode": 2,
+     "title": "The Return",
+     "dur": 3734.4,
+     "subs": "love-canyon/s01e02.srt",
+     "breaks": [
+      {
+       "at": 1014.6,
+       "part": 2,
+       "name": "Bear Mountain"
+      },
+      {
+       "at": 2018.767,
+       "part": 3,
+       "name": "Thought police"
+      },
+      {
+       "at": 2938.667,
+       "part": 4,
+       "name": "Thanksgiving"
+      }
+     ]
+    },
+    {
+     "id": "GoXyH1Wmaps",
+     "season": 1,
+     "episode": 3,
+     "title": "A Rainbow Sign",
+     "dur": 4215.685,
+     "subs": "love-canyon/s01e03.srt",
+     "breaks": [
+      {
+       "at": 766.967,
+       "part": 2,
+       "name": "Manifesting my imagination"
+      },
+      {
+       "at": 1551.233,
+       "part": 3,
+       "name": "Our home"
+      },
+      {
+       "at": 2421.933,
+       "part": 4,
+       "name": "I love you, and I can't be with you"
+      }
+     ]
+    },
+    {
+     "id": "sDKbbQHMXpY",
+     "season": 1,
+     "episode": 4,
+     "title": "Heaven on Earth",
+     "dur": 3277.107,
+     "subs": "love-canyon/s01e04.srt",
+     "breaks": [
+      {
+       "at": 1103.633,
+       "part": 2,
+       "name": "I'm documenting my life"
+      },
+      {
+       "at": 1400.867,
+       "part": 3,
+       "name": "Monsters"
+      },
+      {
+       "at": 1917.933,
+       "part": 4,
+       "name": "The all powerful veto"
+      }
+     ]
+    },
+    {
+     "id": "KOzJFVUGEh0",
+     "season": 2,
+     "episode": 1,
+     "title": "Soulmate",
+     "dur": 2607.933,
+     "subs": "love-canyon/s02e01.srt",
+     "breaks": [
+      {
+       "at": 761.867,
+       "part": 2,
+       "name": "Video contest"
+      },
+      {
+       "at": 1448.833,
+       "part": 3,
+       "name": "Number one video of 2010"
+      },
+      {
+       "at": 2129.7,
+       "part": 4,
+       "name": "The best Valentine's Day"
+      }
+     ]
+    },
+    {
+     "id": "yWSqO-x5bkA",
+     "season": 2,
+     "episode": 2,
+     "title": "Is Love Enough?",
+     "dur": 3715.625,
+     "subs": "love-canyon/s02e02.srt",
+     "breaks": [
+      {
+       "at": 723.467,
+       "part": 2,
+       "name": "I can't promise"
+      },
+      {
+       "at": 1430.9,
+       "part": 3,
+       "name": "Is love enough?"
+      },
+      {
+       "at": 2364.533,
+       "part": 4,
+       "name": "Soulmates, part two"
+      },
+      {
+       "at": 3319.333,
+       "part": 5,
+       "name": "Christmas alone"
+      }
+     ]
+    },
+    {
+     "id": "qyMJDgnbJ8w",
+     "season": 2,
+     "episode": 3,
+     "title": "Sage Returns",
+     "dur": 2709.214,
+     "subs": "love-canyon/s02e03.srt",
+     "breaks": [
+      {
+       "at": 922.633,
+       "part": 2,
+       "name": "The kiddie ride"
+      },
+      {
+       "at": 1393,
+       "part": 3,
+       "name": "Magic and beauty"
+      },
+      {
+       "at": 2122.7,
+       "part": 4,
+       "name": "I don't know"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

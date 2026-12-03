@@ -165,7 +165,8 @@ function applyCaptions() {
   $('#ccbtn')?.classList.toggle('on', on);
   if (S.yt) {
     try {
-      if (on) { S.yt.loadModule('captions'); S.yt.setOption('captions', 'reload', true); S.yt.setOption('captions', 'track', { languageCode: 'en' }); }
+      if (S.ytOwnSubs) { S.yt.unloadModule('captions'); if (!on) $('#subs').hidden = true; }   // series: our own subtitles (see playYt)
+      else if (on) { S.yt.loadModule('captions'); S.yt.setOption('captions', 'reload', true); S.yt.setOption('captions', 'track', { languageCode: 'en' }); }
       else S.yt.unloadModule('captions');
     } catch {}
     return;
@@ -216,8 +217,29 @@ function ytApi() {
   });
   return ytApiP;
 }
-const YT_VARS = () => ({ autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3, playsinline: 1, cc_load_policy: ccOn() ? 1 : 0, cc_lang_pref: 'en', origin: location.origin });
-let ytTimer = 0, ytEnded = { id: '', at: 0 };
+const YT_VARS = (own = false) => ({ autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3, playsinline: 1, cc_load_policy: ccOn() && !own ? 1 : 0, cc_lang_pref: 'en', origin: location.origin });
+let ytTimer = 0, ytTick = 0, ytEnded = { id: '', at: 0 };
+
+// Subtitles for series channels: .srt files in tv/subs/, drawn over YouTube's player (#subs) when captions are on.
+const SUBS = new Map();   // url -> Promise<[{ a, z, text }]>
+function parseSrt(txt) {
+  const sec = s => { const m = String(s).match(/(\d+):(\d\d):(\d\d)[,.](\d{1,3})/); return m ? +m[1] * 3600 + +m[2] * 60 + +m[3] + +m[4].padEnd(3, '0') / 1000 : NaN; };
+  return txt.replace(/^﻿/, '').replace(/\r/g, '').split(/\n\s*\n/).map(b => {
+    const l = b.trim().split('\n'), i = l.findIndex(x => x.includes('-->'));
+    if (i < 0) return null;
+    const [a, z] = l[i].split('-->').map(sec);
+    return { a, z, text: l.slice(i + 1).join('\n').replace(/<[^>]*>/g, '').trim() };
+  }).filter(c => c && c.a < c.z && c.text).sort((x, y) => x.a - y.a);
+}
+function loadSubs(url) {
+  if (!SUBS.has(url)) SUBS.set(url, fetch(url).then(r => (r.ok ? r.text() : Promise.reject(new Error(r.status)))).then(parseSrt).catch(() => { SUBS.delete(url); return []; }));
+  return SUBS.get(url);
+}
+function cueAt(cues, t) {
+  let lo = 0, hi = cues.length - 1, hit = null;
+  while (lo <= hi) { const m = (lo + hi) >> 1; if (cues[m].a <= t) { hit = cues[m]; lo = m + 1; } else hi = m - 1; }
+  return hit && t < hit.z ? hit : null;
+}
 // Levelling: the old-tape channels play at about -20 LUFS; YouTube plays at its reference (about -14).
 // So YouTube videos play 6 dB down, and quieter videos get up to 6 dB of that back, from YouTube's own
 // loudness measurement (YouTube already turns down the loud ones itself).
@@ -237,7 +259,10 @@ async function levelYt(p, videoId, seq) {
   try { p.setVolume(ytVol()); } catch {}
 }
 function stopYt() {
-  clearTimeout(ytTimer);
+  clearTimeout(ytTimer); clearInterval(ytTick);
+  S.ytOwnSubs = false; $('#subs').hidden = true; $('#subs').textContent = '';
+  for (const d of S.ytDecks?.values() || []) { if (d.p !== S.yt) try { d.p.destroy(); } catch {} }   // series decks (playSeries)
+  S.ytDecks = null;
   if (S.yt) { try { S.yt.destroy(); } catch {} S.yt = null; }
   $('#yt').innerHTML = '';
   pic.classList.remove('yt');
@@ -250,6 +275,7 @@ async function playYt(info, seq) {
   let Y;
   try { Y = await ytApi(); } catch (e) { if (seq === tuneSeq) noSignal(e.message); return; }
   if (seq !== tuneSeq) return;
+  if (info.ownSubs) return playSeries(info, seq, Y);
   pic.classList.add('yt');
   layout();
   const box = el('div'); $('#yt').innerHTML = ''; $('#yt').append(box);
@@ -306,7 +332,105 @@ async function playYt(info, seq) {
       },
     },
   });
-  void p;
+}
+
+// Series channels (an episode cut at its part breaks, a bumper in each break and between episodes): the
+// server hands out one piece at a time (an episode up to its next break, cutAt in the video's own seconds,
+// or a bumper). At each switch the old player goes first, then a fresh one starts (about a second of black).
+// Keeping two players at once does not work: a player warmed up ahead and paused, or a new one started
+// while the old one is being removed, sits silent and frozen for ~20 s before YouTube recovers.
+// Episodes resume exactly at their break; bumpers start a second or two in to make up the loading time.
+async function playSeries(first, seq, Y) {
+  const live = () => seq === tuneSeq;
+  const retune = (ms = 0) => setTimeout(() => live() && tune(S.cur.dial, { quiet: true }), ms);
+  const skew = first.now ? first.now - Date.now() : 0, clock = () => Date.now() + skew;   // the server's time
+  const lookup = at => api(`/api/play?dial=${encodeURIComponent(S.cur.dial)}&at=${Math.round(at)}`);
+  pic.classList.add('yt');
+  layout();
+  $('#yt').innerHTML = '';
+  S.ytOwnSubs = true;
+  S.ytDecks = new Set();
+  const subsEl = $('#subs');
+  const pieceStart = pc => pc.endMs - (pc.cutAt - pc.from) * 1000;
+  const startOf = pc => {
+    if (pc.bumper) return Math.max(0, Math.min(pc.cutAt - 5, (clock() - pieceStart(pc)) / 1000));   // takes up the slack
+    return pc.start - pc.from < 10 ? pc.from : pc.start;                                             // resumes at its break
+  };
+  const drop = d => { if (!d || !S.ytDecks?.has(d)) return; S.ytDecks.delete(d); try { d.p.destroy(); } catch {} d.wrap.remove(); };
+  // A fresh player for a piece; resolves once it's playing.
+  const load = pc => new Promise((resolve, reject) => {
+    const wrap = el('div', 'deck on'), box = el('div'), at = startOf(pc);
+    wrap.append(box); $('#yt').append(wrap);
+    const d = { pc, wrap, state: -1, p: null };
+    S.ytDecks.add(d);
+    const fail = why => { drop(d); reject(new Error(why)); };
+    const timer = setTimeout(() => fail('No picture from YouTube'), 15000);
+    d.p = new Y.Player(box, { videoId: pc.videoId, playerVars: { ...YT_VARS(true), start: Math.floor(at) },
+      events: {
+        onReady: e => {
+          if (!live()) return;
+          e.target.setVolume(ytVol());
+          if (S.muted) e.target.mute(); else e.target.unMute();
+          try { e.target.unloadModule('captions'); } catch {}
+          if (at - Math.floor(at) > 0.05) e.target.seekTo(at, true);
+          e.target.playVideo();
+        },
+        onStateChange: e => {
+          d.state = e.data;
+          if (e.data === Y.PlayerState.PLAYING && timer) { clearTimeout(timer); resolve(d); }
+        },
+        onError: e => { clearTimeout(timer); fail('YouTube error ' + e.data); },
+      } });
+  });
+
+  let piece = null, cur = null, cues = [], upcoming = null, switching = false;
+  function onAir(d) {
+    piece = d.pc; cur = d; cues = [];
+    const pc = piece;
+    if (pc.subs) loadSubs(pc.subs).then(c => { if (piece === pc) cues = c; });
+    S.yt = d.p;
+    staticOn(false); $('#nosignal').hidden = true;
+    applyCaptions();
+    levelYt(d.p, pc.videoId, seq);
+    upcoming = lookup(pc.endMs + 1).then(n => (n && n.videoId ? n : null)).catch(() => null);   // the piece after this one
+  }
+  async function advance() {
+    if (switching || !live()) return;
+    switching = true;
+    try {
+      const n = await upcoming;
+      if (!live()) return;
+      // The old player goes before the new one starts (see above).
+      const old = cur;
+      cur = null; S.yt = null; subsEl.hidden = true;
+      try { old.p.pauseVideo(); } catch {}
+      drop(old);
+      if (!n || clock() - pieceStart(n) > 20000) return retune(0);   // far behind (a long stall): back to the schedule
+      const d = await load(n);
+      if (live()) onAir(d); else drop(d);
+    } catch { if (live()) { toast('This video won’t play here; back with the next one', 3000); retune(4000); } }
+    finally { switching = false; }
+  }
+  try { onAir(await load(first)); }
+  catch (e) { if (live()) { noSignal(e.message); retune(5000); } return; }
+
+  clearInterval(ytTick);
+  let ticks = 0;
+  ytTick = setInterval(() => {
+    if (!live()) { clearInterval(ytTick); return; }
+    if (!cur) return;   // between pieces
+    const p = cur.p, pc = piece, t = p.getCurrentTime?.() || 0, st = cur.state;
+    // YouTube turns its own captions back on as a video loads them: keep them off (we draw ours).
+    if (++ticks % 20 === 0) try { p.unloadModule('captions'); } catch {}
+    const txt = ccOn() && !switching ? cueAt(cues, t)?.text || '' : '';
+    if (subsEl.textContent !== txt) subsEl.textContent = txt;
+    subsEl.hidden = !txt;
+    if (switching) return;
+    // Time to switch: the episode reached its break, or the piece ended.
+    if (t >= pc.cutAt - 0.05 || st === Y.PlayerState.ENDED) { advance(); return; }
+    // Nobody pauses a TV channel (a covered window, the system): carry on.
+    if (st === Y.PlayerState.PAUSED) p.playVideo();
+  }, 100);
 }
 
 // Scanning: reads a playlist's videos (titles and lengths) with a hidden YouTube player, one
@@ -601,7 +725,7 @@ function toggleMute() { S.muted = !S.muted; video.muted = S.muted; try { S.muted
 
 // ------------------------------------------------------------ guide
 const G = { filter: 'all', row: 0, top: 0, t0: 0, at: 0, onFilters: false, cache: new Map(), fetching: null };
-const ROWS = 6;
+const ROWS = 4;   // channel rows on a guide page (matches .g-row in app.css)
 function filters() {
   const out = [{ id: 'all', name: 'All channels' }];
   if (favSet().size) out.push({ id: 'fav', name: '\u2605 My channels' });
@@ -636,7 +760,7 @@ async function openGuide() {
   let list = guideList();
   if (S.cur && !list.some(c => c.dial === S.cur.dial)) { G.filter = 'all'; list = guideList(); }
   G.row = Math.max(0, list.findIndex(c => S.cur && c.dial === S.cur.dial));
-  G.top = Math.max(0, Math.min(G.row - 2, list.length - ROWS));
+  G.top = Math.max(0, Math.min(G.row - 1, list.length - ROWS));
   requestAnimationFrame(placePip);
   renderGuide();
   loadChannels().then(renderGuide).catch(() => {});
@@ -707,7 +831,8 @@ function renderGuide() {
       if (p.endMs <= G.t0 || p.startMs >= G.t0 + SPAN) continue;
       const a = Math.max(p.startMs, G.t0), b = Math.min(p.endMs, G.t0 + SPAN);
       const cell = el('div', 'g-prog' + (p.live ? ' live' : '') + (p.endMs - p.startMs >= 75 * 60000 && !p.live ? ' movie' : '') +
-                             (p.startMs < G.t0 ? ' cont' : '') + (rowSel && p.startMs <= G.at && p.endMs > G.at ? ' sel' : ''), p.title);
+                             (p.startMs < G.t0 ? ' cont' : '') + (rowSel && p.startMs <= G.at && p.endMs > G.at ? ' sel' : ''));
+      cell.append(el('span', 't', p.title));
       cell.style.left = ((a - G.t0) / SPAN * 100) + '%';
       cell.style.width = ((b - a) / SPAN * 100) + '%';
       cell.onclick = () => { G.row = G.top + i; G.at = Math.max(p.startMs, Date.now()); G.onFilters = false; renderGuide(); };

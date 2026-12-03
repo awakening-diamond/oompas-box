@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { liveFileSync, liveFile } from './live.mjs';
+import { SeriesClock, validSeries } from './series.mjs';
 
 const EPOCH = Date.UTC(2026, 0, 1);
 const COLORS = ['#ff4e45', '#ff8a3d', '#ffd23f', '#5ad27a', '#4fb0ff', '#a07bff'];
@@ -55,10 +56,12 @@ export class YouTube {
     this.cache = new Map();   // channel id -> { cycle, order, total }
     this.builtins = liveFileSync('youtube.json', cacheDir, validBuiltins)?.channels || [];
     this.published = liveFileSync('youtube-videos.json', cacheDir, validPublished)?.channels || {};
+    this.series = liveFileSync('series.json', cacheDir, validSeries)?.channels || [];   // lineups/series.json, see series.mjs
+    this.clocks = new Map();   // series channel id -> SeriesClock
     this.ensureBuiltins();
   }
 
-  get builtinDials() { return new Set(this.builtins.map(b => b.dial)); }
+  get builtinDials() { return new Set([...this.builtins, ...this.series].map(b => b.dial)); }
 
   // Checks GitHub for changes to the built-in channels.
   async updateBuiltins(force = false) {
@@ -66,12 +69,25 @@ export class YouTube {
     if (j && JSON.stringify(j.channels) !== JSON.stringify(this.builtins)) { this.builtins = j.channels; this.ensureBuiltins(); this.log('YouTube: built-in channels updated'); }
     const pub = await liveFile('youtube-videos.json', { cacheDir: this.cacheDir, log: this.log, force, maxAge: 3600e3, ok: validPublished });
     if (pub && JSON.stringify(pub.channels) !== JSON.stringify(this.published)) { this.published = pub.channels; this.ensureBuiltins(); this.log(`YouTube: shared video lists updated (${pub.updated || ''})`); }
+    const ser = await liveFile('series.json', { cacheDir: this.cacheDir, log: this.log, force, maxAge: 3600e3, ok: validSeries });
+    if (ser && JSON.stringify(ser.channels) !== JSON.stringify(this.series)) { this.series = ser.channels; this.ensureBuiltins(); this.log(`YouTube: series channels updated (${ser.updated || ''})`); }
     await this.resolveBuiltins();
   }
 
   ensureBuiltins() {
-    const BUILTIN_DIALS = this.builtinDials, ids = new Set(this.builtins.map(b => b.id));
+    const BUILTIN_DIALS = this.builtinDials, ids = new Set([...this.builtins, ...this.series].map(b => b.id));
     this.channels = this.channels.filter(c => !c.builtin || ids.has(c.id));
+    // Series channels: their episodes come from series.json, so there's nothing to look up or scan.
+    this.clocks.clear();
+    for (const s of this.series) {
+      let c = this.channels.find(x => x.id === s.id);
+      if (!c) { c = { id: s.id, added: Date.now() }; this.channels.unshift(c); }
+      Object.assign(c, { name: s.name, dial: s.dial, list: s.list || '', link: s.list ? `https://www.youtube.com/playlist?list=${s.list}` : '',
+        order: 'inorder', builtin: true, series: true, published: true, bad: [], scannedAt: Date.now(), scanV: 99,
+        bug: /^[\w.-]+\.(png|webp|svg|gif)$/.test(s.bug || '') ? s.bug : '',
+        videos: s.episodes.map(e => ({ id: e.id, title: String(e.title || '').slice(0, 200), dur: Math.round(e.dur) })) });
+      this.clocks.set(s.id, new SeriesClock(s));
+    }
     for (const b of this.builtins) {
       let c = this.channels.find(x => x.id === b.id);
       if (!c) { c = { id: b.id, list: '', link: '', videos: [], bad: [], scannedAt: 0, added: Date.now() }; this.channels.unshift(c); }
@@ -213,7 +229,7 @@ export class YouTube {
     return this.channels.filter(c => c.dial).map(c => ({
       dial: c.dial, id: 'yt-' + c.id, ytId: c.id, name: c.name, call: c.name.replace(/[^A-Za-z0-9]/g, '').slice(0, 5).toUpperCase() || 'YT',
       color: COLORS[c.dial % COLORS.length], kind: 'youtube', bug: c.bug ? `/tv/bugs/${c.bug}` : '', list: 'YouTube', cats: ['YouTube'], group: 'YouTube',
-      description: this.playable(c).length ? `${this.playable(c).length} videos from YouTube` : 'Not scanned yet',
+      description: c.series ? `${c.videos.length} episodes, in order` : this.playable(c).length ? `${this.playable(c).length} videos from YouTube` : 'Not scanned yet',
     }));
   }
 
@@ -239,6 +255,7 @@ export class YouTube {
     const c = this.find(ch.ytId || ch.id);
     const out = [];
     if (!c) return out;
+    if (c.series) return this.clocks.get(c.id)?.programs(ch, from, until) || out;
     let t = from, guard = 0;
     while (t < until && guard++ < 500) {
       const cy = this.cycleAt(c, t);
@@ -263,6 +280,8 @@ export class YouTube {
   playAt(ch, t) {
     const c = this.find(ch.ytId || ch.id);
     if (!c) return null;
+    // Series: one piece at a time (an episode up to its next part break, or a bumper); the app plays our own subtitles.
+    if (c.series) { const p = this.clocks.get(c.id)?.playAt(t); return p && { ytId: c.id, list: c.list, published: true, ownSubs: true, ...p }; }
     if (!c.list && !c.published) { this.resolveBuiltins(); return { ytId: c.id, list: '', finding: c.handle || c.name }; }
     const p = this.programs(ch, t, t + 1)[0];
     if (!p || !p.videoId) return { ytId: c.id, list: c.list, scan: !c.scannedAt || Date.now() - c.scannedAt > 7 * 86400e3 };

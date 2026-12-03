@@ -339,6 +339,11 @@ function showLog() {
 // "Hide YouTube's on-screen extras": a style sheet put into YouTube's player frames.
 let ytClean = false;
 const YT_CLEAN_CSS = [
+  // YouTube's newer embed player (late 2026): title + avatar, pause icon, share, "More videos" and the YouTube
+  // button all sit in #player-controls, outside #movie_player (which holds the video and captions).
+  '#player-controls', 'ytm-custom-control', 'player-top-controls', 'player-middle-controls', 'player-fullscreen-controls',
+  'embedded-player-video-details', 'ytm-fullscreen-related-videos-entry-point-view-model', '.watch-on-youtube-button', '.ytp-unmute',
+  // The older embed player.
   '.ytp-chrome-top', '.ytp-gradient-top', '.ytp-chrome-bottom', '.ytp-gradient-bottom', '.ytp-watermark', '.ytp-youtube-button',
   '.ytp-title', '.ytp-title-channel', '.ytp-show-cards-title', '.ytp-cards-teaser', '.ytp-cards-button', '.iv-branding',
   '.ytp-pause-overlay', '.ytp-pause-overlay-container', '.ytp-ce-element', '.ytp-endscreen-content', '.videowall-endscreen',
