@@ -67,11 +67,13 @@ export class SeriesClock {
     }
   }
 
-  // Guide listings: one per episode (its bumpers included).
+  // Guide listings: one per episode (its bumpers included). The grid shows the series' name (title); the
+  // guide's top panel shows the episode (head) and its description (desc).
   programs(ch, from, until) {
     const out = [];
     for (const a of this.airings(from, until))
-      out.push({ key: `${ch.id}@${a.startMs}`, title: a.e.title, sub: epLabel(a.e), year: '', startMs: a.startMs, endMs: a.endMs, videoId: a.e.id });
+      out.push({ key: `${ch.id}@${a.startMs}`, title: this.def.name, head: epHead(a.e), sub: '', desc: a.e.desc || '', year: '',
+                 startMs: a.startMs, endMs: a.endMs, videoId: a.e.id });
     return out;
   }
 
@@ -94,4 +96,4 @@ export class SeriesClock {
   }
 }
 
-export const epLabel = e => (e.season && e.episode ? `Season ${e.season}, Episode ${e.episode}` : '');
+export const epHead = e => (e.season && e.episode ? `S${e.season} E${e.episode} · ${e.title}` : e.title);

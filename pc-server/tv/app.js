@@ -671,13 +671,13 @@ function showBanner(c = S.cur, ms = 5000) {
   b.querySelector('.b-star').hidden = !isFav(c);
   b.querySelector('.b-clock').textContent = hm(Date.now());
   const p = c.now;
-  b.querySelector('.b-title').textContent = p ? p.title : (c.kind === 'iptv' ? c.name : 'Off the air');
+  b.querySelector('.b-title').textContent = p ? p.head || p.title : (c.kind === 'iptv' ? c.name : 'Off the air');
   b.querySelector('.b-time').textContent = !p ? '' : p.live ? 'LIVE' : `${hm(p.startMs)}-${hm(p.endMs)}`;
   fillProgress(b.querySelector('.b-progress i'), p);
   const kind = [p?.kindLine, c.kind === 'iptv' ? [c.section, c.cats?.join(', '), ...(c.tags || []), c.health === 'bad' ? 'didn\u2019t play in the last check' : ''].filter(Boolean).join(' \u00B7 ') : ''].filter(Boolean).join(' \u00B7 ');
   b.querySelector('.b-kind').textContent = kind;
   b.querySelector('.b-desc').textContent = p?.live ? '' : (p?.sub || p?.desc || c.description || '');
-  b.querySelector('.b-next').textContent = c.next && !c.next.live ? `Next: ${c.next.title}  ${hmLower(c.next.startMs)}` : '';
+  b.querySelector('.b-next').textContent = c.next && !c.next.live ? `Next: ${c.next.head || c.next.title}  ${hmLower(c.next.startMs)}` : '';
   b.hidden = false;
   clearTimeout(bannerT);
   bannerT = setTimeout(() => (b.hidden = true), ms);
@@ -847,12 +847,15 @@ function renderGuide() {
   const p = selectedProg(c);
   $('.gi-chan').textContent = `${c.dial}  ${c.name}`;
   $('.gi-time').textContent = p ? (p.live ? 'LIVE' : `${hm(p.startMs)}-${hm(p.endMs)}`) : '';
-  $('.gi-title').textContent = p ? p.title : 'Nothing listed';
-  const isNow = p && c.now && p.startMs === c.now.startMs;
-  $('.gi-sub').textContent = isNow ? (c.now.sub || c.now.desc || '') : (p?.sub || '');
+  // What's on now comes from the channel list, which has the actual video even where the grid groups
+  // short ones into a block. head: a series' episode (the grid shows the series); desc: a description.
+  const isNow = p && c.now && c.now.startMs >= p.startMs && c.now.endMs <= p.endMs && c.now.startMs <= Date.now();
+  const shown = isNow ? c.now : p;
+  $('.gi-title').textContent = shown ? shown.head || shown.title : 'Nothing listed';
+  $('.gi-sub').textContent = shown ? shown.sub || shown.desc || '' : '';
   fillProgress($('.gi-bar i'), p && p.startMs <= Date.now() ? p : null);
   const ps = progsFor(c), nx = p ? ps.find(q => q.startMs >= p.endMs) : null;
-  $('.gi-next').textContent = nx && !nx.live ? `Next: ${nx.title}` : '';
+  $('.gi-next').textContent = nx && !nx.live ? `Next: ${nx.head || nx.title}` : '';
 }
 function guideKey(k) {
   const list = guideList();
@@ -973,7 +976,7 @@ function renderBrowse() {
     const lg = el('span', 'lg');
     if (c.logo) { const im = el('img'); im.src = c.logo; im.alt = ''; im.onerror = () => im.remove(); lg.append(im); }
     const nm = el('div', 'nm', c.name);
-    const what = c.now && !c.now.live ? c.now.title : [c.cats?.join(', '), c.kind === 'iptv' && c.country ? country(c.country) : ''].filter(Boolean).join(' \u00B7 ') || c.section;
+    const what = c.now && !c.now.live ? c.now.head || c.now.title : [c.cats?.join(', '), c.kind === 'iptv' && c.country ? country(c.country) : ''].filter(Boolean).join(' \u00B7 ') || c.section;
     const extra = [c.health === 'bad' ? `\u2715 didn\u2019t play (${c.healthWhy || 'no picture'})` : '', ...(c.tags || [])].filter(Boolean).join(' \u00B7 ');
     nm.append(el('small', '', [extra, what].filter(Boolean).join(' \u00B7 ')));
     row.append(st, el('span', 'dl', c.dial), lg, nm);

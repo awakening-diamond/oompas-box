@@ -43,7 +43,8 @@ export function parseYouTubeLink(raw) {
 // by a GitHub Action from YouTube's API). With it every copy of the app plays the same videos at the
 // same times; without it (not published yet) each app reads the list itself.
 const validPublished = j => j && typeof j.channels === 'object' && Object.values(j.channels).every(c => typeof c.list === 'string' && Array.isArray(c.videos));
-const validBuiltins = j => Array.isArray(j?.channels) && j.channels.every(b => /^[\w-]{2,20}$/.test(b.id) && /^@[\w.-]{2,}$/.test(b.handle) && b.dial >= 1 && b.dial <= 9999);
+const validBriefs = j => j && typeof j.briefs === 'object' && !Array.isArray(j.briefs);
+const validBuiltins =j => Array.isArray(j?.channels) && j.channels.every(b => /^[\w-]{2,20}$/.test(b.id) && /^@[\w.-]{2,}$/.test(b.handle) && b.dial >= 1 && b.dial <= 9999);
 
 export class YouTube {
   constructor({ dataDir, cacheDir, log = () => {}, fetchImpl = fetch }) {
@@ -58,6 +59,8 @@ export class YouTube {
     this.published = liveFileSync('youtube-videos.json', cacheDir, validPublished)?.channels || {};
     this.series = liveFileSync('series.json', cacheDir, validSeries)?.channels || [];   // lineups/series.json, see series.mjs
     this.clocks = new Map();   // series channel id -> SeriesClock
+    // One-line summaries of the built-in channels' videos, for the guide (lineups/youtube-briefs.json).
+    this.briefs = liveFileSync('youtube-briefs.json', cacheDir, validBriefs)?.briefs || {};
     this.ensureBuiltins();
   }
 
@@ -71,6 +74,8 @@ export class YouTube {
     if (pub && JSON.stringify(pub.channels) !== JSON.stringify(this.published)) { this.published = pub.channels; this.ensureBuiltins(); this.log(`YouTube: shared video lists updated (${pub.updated || ''})`); }
     const ser = await liveFile('series.json', { cacheDir: this.cacheDir, log: this.log, force, maxAge: 3600e3, ok: validSeries });
     if (ser && JSON.stringify(ser.channels) !== JSON.stringify(this.series)) { this.series = ser.channels; this.ensureBuiltins(); this.log(`YouTube: series channels updated (${ser.updated || ''})`); }
+    const br = await liveFile('youtube-briefs.json', { cacheDir: this.cacheDir, log: this.log, force, ok: validBriefs });
+    if (br?.briefs) this.briefs = br.briefs;
     await this.resolveBuiltins();
   }
 
@@ -263,7 +268,7 @@ export class YouTube {
       let s = cy.start;
       for (const v of cy.order) {
         const e = s + v.dur * 1000;
-        if (e > t && s < until) out.push({ key: `${ch.id}@${s}`, title: v.title || 'YouTube video', sub: '', year: '', startMs: s, endMs: e, videoId: v.id });
+        if (e > t && s < until) out.push({ key: `${ch.id}@${s}`, title: v.title || 'YouTube video', sub: '', desc: this.briefs[v.id] || '', year: '', startMs: s, endMs: e, videoId: v.id });
         s = e;
         if (s >= until) break;
       }

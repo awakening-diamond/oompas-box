@@ -1,3 +1,9 @@
+## OOMPAS Box 1.4.4
+
+- The guide shows **what each show is about**. On channel 62 (Love Canyon) the top of the guide shows the episode
+  number, title and a short description, and the grid shows the series name. On channels 69 and 420 the top of the
+  guide shows the video's title with a one-line summary of it.
+
 ## OOMPAS Box 1.4.3
 
 - New channel **62: Love Canyon**. All seven episodes play in order, around the clock, with a bumper in each

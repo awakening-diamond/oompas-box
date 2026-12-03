@@ -1669,7 +1669,7 @@ async function appChannels(bc) {
   return Promise.all(all.map(async c => {
     let progs = [];
     try { progs = (await programsBetween(bc, await ready(bc, c), at, at + 8 * 3600e3)).slice(0, 2); } catch {}
-    const pr = p => p ? { title: p.title, sub: p.sub || (p.eps ? nowLine(p, now()) : '') || '', desc: p.desc || p.description || '', kindLine: kindLine(p), movie: isMovie(p), startMs: p.startMs, endMs: p.endMs, live: !!p.live } : null;
+    const pr = p => p ? { title: p.title, head: p.head || '', sub: p.sub || (p.eps ? nowLine(p, now()) : '') || '', desc: p.desc || p.description || '', kindLine: kindLine(p), movie: isMovie(p), startMs: p.startMs, endMs: p.endMs, live: !!p.live } : null;
     return { dial: c.dial, id: c.id, name: c.name, call: c.call || callSign(c.name), color: c.color,
              ...sectionOf(c), logo: c.logo || '', group: c.group || '', cats: c.cats || [], country: c.country || '', description: c.description || '',
              langs: c.langs || [], tags: c.tags || [], health: c.health || '', healthWhy: c.healthWhy || '', bug: c.bug || '',
@@ -1697,7 +1697,8 @@ async function appGuide(bc, dials, from, until) {
       let ps = await programsBetween(bc, await ready(bc, c), from, until);
       if (c.kind === 'youtube') ps = foldShort(ps);
       out[c.dial] = ps
-        .map(p => ({ title: p.title, sub: p.sub || '', startMs: p.startMs, endMs: p.endMs, live: !!p.live }));
+        .map(p => ({ title: p.title, ...(p.head ? { head: p.head } : {}), sub: p.sub || '', ...(p.desc && !p.n ? { desc: p.desc } : {}),
+                     startMs: p.startMs, endMs: p.endMs, live: !!p.live }));
     } catch { out[c.dial] = []; }
   }));
   return out;

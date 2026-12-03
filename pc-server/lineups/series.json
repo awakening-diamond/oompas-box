@@ -1,7 +1,7 @@
 {
  "name": "Built-in series channels",
  "about": "Episodes play in order, by the clock. At each break (\"at\", seconds into the episode: the end of a part) a bumper from \"bumpers\" plays, picked at random but the same on every computer. Subtitles are in tv/subs/.",
- "updated": "2026-12-03T21:01:31Z",
+ "updated": "2026-12-03T22:19:48Z",
  "channels": [
   {
    "id": "lovecanyon",
@@ -53,7 +53,8 @@
        "part": 4,
        "name": "Lopsided"
       }
-     ]
+     ],
+     "desc": "Laura arrives at the Mariposa bus stop and the relationship begins. Bear wonders whether this could be the romance he's been hoping for (\"this is my dream woman\"). Things are already lopsided between them. The episode ends at the same bus stop as she leaves for the first time."
     },
     {
      "id": "dFAXg2BVsbU",
@@ -78,7 +79,8 @@
        "part": 4,
        "name": "Thanksgiving"
       }
-     ]
+     ],
+     "desc": "Laura comes back. They live with the volunteers (Chrissy, Zan) and dream of an eco-village, then fight over Thanksgiving: he calls her secretive, she says he won't give her emotional intimacy. It ends on \"I have to celebrate what happened.\""
     },
     {
      "id": "GoXyH1Wmaps",
@@ -103,7 +105,8 @@
        "part": 4,
        "name": "I love you, and I can't be with you"
       }
-     ]
+     ],
+     "desc": "Laura and Bear's first rainbow together, road trips including Big Sur, and making a home. Doubts about the TV show and the strain on the relationship build. It ends with the sunset time-lapse: \"I love you. And I can't be with you.\""
     },
     {
      "id": "sDKbbQHMXpY",
@@ -128,7 +131,8 @@
        "part": 4,
        "name": "The all powerful veto"
       }
-     ]
+     ],
+     "desc": "Bear drives Laura away. A Reddit moment, the summer, her last swim and the peace walk. The epilogue is the Laura Rose, \"heaven on earth.\""
     },
     {
      "id": "KOzJFVUGEh0",
@@ -153,7 +157,8 @@
        "part": 4,
        "name": "The best Valentine's Day"
       }
-     ]
+     ],
+     "desc": "The Double Rainbow goes viral, and Bear meets Sage through Green Singles: \"my soulmate right away.\" There's Mono Lake, Sentinel Dome and spirit camp, and the stalker's voicemail and restraining order. Then Jimmy Kimmel, the phone commercial in New Zealand, the sweat lodge and Christmas. It ends with the motorcycle trip and \"the best Valentine's Day I've ever had.\""
     },
     {
      "id": "yWSqO-x5bkA",
@@ -183,7 +188,8 @@
        "part": 5,
        "name": "Christmas alone"
       }
-     ]
+     ],
+     "desc": "Rainbow weather, \"Bear's Reality,\" and Bear introducing his son Paul, his daughter Irene and Sage. Sage won't move in and he won't promise monogamy, which leads to the July breakup. She comes back in August (\"is love enough?\") and is with him for his 49th birthday. Then the painting fight and the engagement ring in the Mammoth hot tubs. It ends with Christmas alone and his New Year's message to her."
     },
     {
      "id": "qyMJDgnbJ8w",
@@ -208,7 +214,8 @@
        "part": 4,
        "name": "I don't know"
       }
-     ]
+     ],
+     "desc": "Bear misses Sage: Sentinel Dome alone, Valentine's Day by himself, and \"am I only with her because I'm addicted to her?\" Then the 2014 phone calls. In December 2015 she visits for the first time in four years. In 2016 comes \"I'm not putting my life on hold,\" and they spend one more day in Yosemite."
     }
    ]
   }
