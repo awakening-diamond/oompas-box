@@ -1,12 +1,22 @@
 {
  "name": "Built-in YouTube channel videos",
- "updated": "2026-11-30T22:41:49.183Z",
+ "updated": "2026-12-04T18:06:21.798Z",
  "source": "YouTube Data API",
  "channels": {
   "@Hungrybear9562": {
    "list": "UUTyFi_QGObn2xEzasG_zR8Q",
    "title": "Yosemitebear62",
    "videos": [
+    {
+     "id": "m5yuifRTgss",
+     "title": "YARTS Yosemite Winter 18",
+     "dur": 9
+    },
+    {
+     "id": "K3xZ2vAEh24",
+     "title": "Yosemitebear62 Yosemite 12 18",
+     "dur": 60
+    },
     {
      "id": "Oy1WCNaTnHA",
      "title": "Kevin Irene Firewood Help 11 18",
