@@ -1,7 +1,7 @@
 {
  "name": "Built-in series channels",
  "about": "Episodes play in order, by the clock. At each break (\"at\", seconds into the episode: the end of a part) a bumper from \"bumpers\" plays, picked at random but the same on every computer. Subtitles are in tv/subs/.",
- "updated": "2026-12-06T17:58:14Z",
+ "updated": "2026-12-06T20:15:48Z",
  "channels": [
   {
    "id": "lovecanyon",
@@ -10,12 +10,12 @@
    "bug": "love-canyon.gif",
    "list": "PLfnoM592izUo",
    "start": {
-    "at": "2026-12-04T00:00:00Z",
-    "episode": "KOzJFVUGEh0"
+    "at": "2026-12-06T21:00:00Z",
+    "episode": "jYqlo7pLVcw"
    },
    "bumpers": {
     "list": "PLDmKnT-bSu48",
-    "slot": 50,
+    "slot": 60,
     "videos": [
      {
       "id": "6mkOtX27PHE",
@@ -109,17 +109,17 @@
      "subs": "love-canyon/s01e01.srt",
      "breaks": [
       {
-       "at": 946.967,
+       "at": 946.9,
        "part": 2,
        "name": "Dream woman"
       },
       {
-       "at": 1720.6,
+       "at": 1720.48,
        "part": 3,
        "name": "The most important thing in my life"
       },
       {
-       "at": 2611.7,
+       "at": 2611.58,
        "part": 4,
        "name": "Lopsided"
       }
@@ -135,17 +135,17 @@
      "subs": "love-canyon/s01e02.srt",
      "breaks": [
       {
-       "at": 1014.6,
+       "at": 1014.39,
        "part": 2,
        "name": "Bear Mountain"
       },
       {
-       "at": 2018.767,
+       "at": 2018.4,
        "part": 3,
        "name": "Thought police"
       },
       {
-       "at": 2938.667,
+       "at": 2938.14,
        "part": 4,
        "name": "Thanksgiving"
       }
@@ -161,17 +161,17 @@
      "subs": "love-canyon/s01e03.srt",
      "breaks": [
       {
-       "at": 766.967,
+       "at": 766.85,
        "part": 2,
        "name": "Manifesting my imagination"
       },
       {
-       "at": 1551.233,
+       "at": 1551,
        "part": 3,
        "name": "Our home"
       },
       {
-       "at": 2421.933,
+       "at": 2421.59,
        "part": 4,
        "name": "I love you, and I can't be with you"
       }
@@ -187,17 +187,17 @@
      "subs": "love-canyon/s01e04.srt",
      "breaks": [
       {
-       "at": 1103.633,
+       "at": 1103.44,
        "part": 2,
        "name": "I'm documenting my life"
       },
       {
-       "at": 1400.867,
+       "at": 1400.65,
        "part": 3,
        "name": "Monsters"
       },
       {
-       "at": 1917.933,
+       "at": 1917.7,
        "part": 4,
        "name": "The all powerful veto"
       }
@@ -213,17 +213,17 @@
      "subs": "love-canyon/s02e01.srt",
      "breaks": [
       {
-       "at": 761.867,
+       "at": 761.86,
        "part": 2,
        "name": "Video contest"
       },
       {
-       "at": 1448.833,
+       "at": 1448.71,
        "part": 3,
        "name": "Number one video of 2010"
       },
       {
-       "at": 2129.7,
+       "at": 2129.54,
        "part": 4,
        "name": "The best Valentine's Day"
       }
@@ -239,22 +239,22 @@
      "subs": "love-canyon/s02e02.srt",
      "breaks": [
       {
-       "at": 723.467,
+       "at": 723.34,
        "part": 2,
        "name": "I can't promise"
       },
       {
-       "at": 1430.9,
+       "at": 1430.71,
        "part": 3,
        "name": "Is love enough?"
       },
       {
-       "at": 2364.533,
+       "at": 2364.32,
        "part": 4,
        "name": "Soulmates, part two"
       },
       {
-       "at": 3319.333,
+       "at": 3319.08,
        "part": 5,
        "name": "Christmas alone"
       }
@@ -270,22 +270,177 @@
      "subs": "love-canyon/s02e03.srt",
      "breaks": [
       {
-       "at": 922.633,
+       "at": 922.48,
        "part": 2,
        "name": "The kiddie ride"
       },
       {
-       "at": 1393,
+       "at": 1392.81,
        "part": 3,
        "name": "Magic and beauty"
       },
       {
-       "at": 2122.7,
+       "at": 2122.51,
        "part": 4,
        "name": "I don't know"
       }
      ],
      "desc": "Bear misses Sage: Sentinel Dome alone, Valentine's Day by himself, and \"am I only with her because I'm addicted to her?\" Then the 2014 phone calls. In December 2015 she visits for the first time in four years. In 2016 comes \"I'm not putting my life on hold,\" and they spend one more day in Yosemite."
+    },
+    {
+     "id": "jYqlo7pLVcw",
+     "season": 3,
+     "episode": 1,
+     "title": "Magic Man",
+     "dur": 2072.701,
+     "subs": "love-canyon/s03e01.srt",
+     "breaks": [
+      {
+       "at": 832.07,
+       "part": 2,
+       "name": "Starting a life together"
+      },
+      {
+       "at": 1465.52,
+       "part": 3,
+       "name": "Living the dream"
+      }
+     ],
+     "desc": "Bear takes Brandy on a first date at the apple orchard, and by the campfire that night she tells him \"you just hooked up with a rainbow.\" Within days she and her kids move in with him for Christmas. By mid-January they've set the rules of the relationship, and Bear says he's \"living the dream,\" though there are already a few rough patches."
+    },
+    {
+     "id": "Iaa1f-m9FjU",
+     "season": 3,
+     "episode": 2,
+     "title": "Rough Patches",
+     "dur": 2760.024,
+     "subs": "love-canyon/s03e02.srt",
+     "breaks": [
+      {
+       "at": 915.9,
+       "part": 2,
+       "name": "I never unpacked my suitcase"
+      },
+      {
+       "at": 1434.13,
+       "part": 3,
+       "name": "When I get back from Maui"
+      },
+      {
+       "at": 2076.24,
+       "part": 4,
+       "name": "We're broken up"
+      }
+     ],
+     "desc": "On the drive home from the ER, Brandy says Bear wasn't emotionally there for her. Talks at sunset bring up his commitment issues, and her mother is in hospital. Bear decides he'll ask her to leave once he's back from visiting his daughter Irene in Maui. When he returns they break up, and he helps her move out."
+    },
+    {
+     "id": "NkQkKeYLw0c",
+     "season": 3,
+     "episode": 3,
+     "title": "More to the Story",
+     "dur": 3164.909,
+     "subs": "love-canyon/s03e03.srt",
+     "breaks": [
+      {
+       "at": 548.07,
+       "part": 2,
+       "name": "Mother Teresa"
+      },
+      {
+       "at": 1523.75,
+       "part": 3,
+       "name": "Brandy's moving out"
+      },
+      {
+       "at": 1807.9,
+       "part": 4,
+       "name": "Brandy speaks to the commenters"
+      },
+      {
+       "at": 2236.27,
+       "part": 5,
+       "name": "Horses"
+      },
+      {
+       "at": 2884.54,
+       "part": 6,
+       "name": "Accept and appreciate"
+      }
+     ],
+     "desc": "Brandy and Bear try to work it out, but a big fight (\"Mother Teresa\") ends it, and Brandy moves out. She answers the YouTube commenters on camera and talks about her panic disorder. That spring the two of them go horse riding together. By July, Bear is reflecting: \"I was with Brandy and it was nice.\" The episode ends with Brandy and her daughter Charlee riding."
+    },
+    {
+     "id": "_XJOlnthPyU",
+     "season": 4,
+     "episode": 1,
+     "title": "Love of My Life",
+     "dur": 2448.35,
+     "subs": "love-canyon/s04e01.srt",
+     "breaks": [
+      {
+       "at": 328.57,
+       "part": 2,
+       "name": "As good as it gets"
+      },
+      {
+       "at": 1037.6,
+       "part": 3,
+       "name": "I'm in heaven"
+      },
+      {
+       "at": 1217.8,
+       "part": 4,
+       "name": "Billionaire Bill"
+      },
+      {
+       "at": 1896.05,
+       "part": 5,
+       "name": "She said yes"
+      },
+      {
+       "at": 2099.51,
+       "part": 6,
+       "name": "The love of my life"
+      }
+     ],
+     "desc": "Bear meets Melissa: \"this is as good as it gets,\" and on the phone, \"it seems like I've loved you before.\" He's \"in heaven.\" Then come the trips with \"Billionaire Bill,\" the proposal (\"she said yes\"), and Point Lobos. Back in Florida, Bill throws him out, and Bear admits he was mean to Melissa, too. It ends with \"this really is the love of my life.\""
+    },
+    {
+     "id": "ZCDN0uxJHUQ",
+     "season": 4,
+     "episode": 2,
+     "title": "For a Season and a Reason",
+     "dur": 2180.028,
+     "subs": "love-canyon/s04e02.srt",
+     "breaks": [
+      {
+       "at": 396.13,
+       "part": 2,
+       "name": "Summer"
+      },
+      {
+       "at": 850.45,
+       "part": 3,
+       "name": "Cracks"
+      },
+      {
+       "at": 1254.46,
+       "part": 4,
+       "name": "We're just friends now"
+      },
+      {
+       "at": 1562.98,
+       "part": 5,
+       "name": "The women I have loved"
+      },
+      {
+       "at": 1679.69,
+       "part": 6,
+       "name": "For a season and a reason"
+      }
+     ],
+     "desc": "Melissa graduates, and they share a summer of rivers, fairs and her son B. Then the cracks show, and by October they're \"just friends now.\" The epilogue looks back over Bear's love life with a montage of Sage, Brandy, Laura and Melissa, as he reflects that people come into your life \"for a season and a reason.\" The show ends on his 2010 rainbow and the \"In memory of Paul 'Bear' Vasquez\" card."
     }
    ]
   }

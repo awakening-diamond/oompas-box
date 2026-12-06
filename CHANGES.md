@@ -1,3 +1,11 @@
+## OOMPAS Box 1.4.7
+
+- Love Canyon (channel 62) has **two new seasons**: Season 3 (Brandy, 3 episodes) and Season 4 (Melissa, 2 episodes),
+  with subtitles and bumpers in their breaks. Season 3 premieres **Sunday December 6 at 2:00 pm MST**, and the whole
+  series then carries on in order.
+- Love Canyon has **16 bumpers** now, and each one gets 60 seconds, so they play in full.
+- The part breaks in the first two seasons are a little more precise.
+
 ## OOMPAS Box 1.4.6
 
 - Channel 62 (Love Canyon) now starts over from **Season 2, Episode 1 at 5:00 pm MST on December 3** (moved from 4:00 pm).
