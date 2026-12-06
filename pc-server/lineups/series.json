@@ -1,7 +1,7 @@
 {
  "name": "Built-in series channels",
  "about": "Episodes play in order, by the clock. At each break (\"at\", seconds into the episode: the end of a part) a bumper from \"bumpers\" plays, picked at random but the same on every computer. Subtitles are in tv/subs/.",
- "updated": "2026-12-06T20:31:16Z",
+ "updated": "2026-12-06T20:32:47Z",
  "channels": [
   {
    "id": "lovecanyon",
@@ -96,6 +96,11 @@
      {
       "id": "LZwwGmr_YL4",
       "title": "Forever Rainbow Network - Go With The Flow",
+      "dur": 60
+     },
+     {
+      "id": "a4eO9QC3ZAw",
+      "title": "Forever Rainbow Network - Follow the Rainbow",
       "dur": 60
      }
     ]
