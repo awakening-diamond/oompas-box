@@ -1678,11 +1678,13 @@ async function appChannels(bc) {
 }
 
 // Short videos make slivers in the guide grid: group them into blocks of 15 minutes or more.
+// Series episodes (they have a head) are never folded: a short one is the end of an episode cut off by a
+// restart of the schedule, and folding it would hide the episode after it.
 function foldShort(ps) {
   const out = [];
   for (const p of ps) {
     const last = out.at(-1);
-    if (last && last.endMs - last.startMs < 15 * 60000 && !p.live) { last.endMs = p.endMs; last.n++; last.title = `${last.first} + ${last.n} more`; }
+    if (last && last.endMs - last.startMs < 15 * 60000 && !p.live && !p.head && !last.head) { last.endMs = p.endMs; last.n++; last.title = `${last.first} + ${last.n} more`; }
     else out.push({ ...p, first: p.title, n: 0 });
   }
   return out;

@@ -1,3 +1,8 @@
+## OOMPAS Box 1.4.8
+
+- Fix: when Love Canyon's schedule starts over, the guide no longer hides the first episode behind the last few minutes
+  of the one before it.
+
 ## OOMPAS Box 1.4.7
 
 - Love Canyon (channel 62) has **two new seasons**: Season 3 (Brandy, 3 episodes) and Season 4 (Melissa, 2 episodes),
