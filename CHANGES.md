@@ -1,3 +1,7 @@
+## OOMPAS Box 1.4.9
+
+- Love Canyon: a **bumper block** from 1:40 pm MST leads into the Season 3 premiere at 2:00 pm (December 6).
+
 ## OOMPAS Box 1.4.8
 
 - Fix: when Love Canyon's schedule starts over, the guide no longer hides the first episode behind the last few minutes

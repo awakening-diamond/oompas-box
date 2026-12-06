@@ -15,7 +15,8 @@ export const validSeries = j => Array.isArray(j?.channels) && j.channels.every(c
 // which bumpers play, so their lengths can differ a little and are added up from the start (cached).
 // Bumpers fill a fixed slot (bumpers.slot seconds) when one is set: a shorter one plays again, a longer one is cut.
 // "start": { "at": ISO time, "episode": video id } restarts the schedule there, from that episode; before that
-// time the old schedule runs as it was (cut off at the restart).
+// time the old schedule runs as it was (cut off at the restart). With "bumpersFrom" (an ISO time before "at"), bumpers
+// play back to back from then until the restart: a bumper block leading into a premiere.
 export class SeriesClock {
   constructor(def) {
     this.def = def;
@@ -27,6 +28,8 @@ export class SeriesClock {
       const { start, ...rest } = def;   // the old schedule, as it was (bumpers at their own length)
       this.before = new SeriesClock({ ...rest, bumpers: rest.bumpers && { ...rest.bumpers, slot: 0 } });
       this.base = at; this.off = off;
+      const lead = Date.parse(def.start.bumpersFrom);
+      if (lead < at && lead > EPOCH && this.bumpers.length) this.leadFrom = lead;
     }
     this.starts = [this.base];   // starts[k] = when cycle k begins (ms)
   }
@@ -53,6 +56,22 @@ export class SeriesClock {
     return { e, i, segs, ms: Math.round(segs.reduce((t, g) => t + (g.to - g.from), 0) * 1000) };
   }
 
+  // The bumper block before a restart: bumpers back to back (the last one cut off at the restart).
+  leadBlock() {
+    if (this._lead) return this._lead;
+    const B = this.bumpers, next = this.def.episodes[this.off], segs = [];
+    // Every bumper once (in a shuffled order that's the same on every computer) before any plays again.
+    const order = B.map((b, n) => n).sort((x, y) => h32(`${this.def.id}|lead|${this.leadFrom}|${B[x].id}`) - h32(`${this.def.id}|lead|${this.leadFrom}|${B[y].id}`));
+    let t = this.leadFrom, j = 0;
+    while (t < this.base) {
+      const b = B[order[j++ % order.length]], len = this.slot || b.dur;
+      segs.push({ videoId: b.id, from: 0, to: len, bumper: b });
+      t += len * 1000;
+    }
+    const e = { id: B[0].id, title: 'Bumper block', dur: 0, desc: `Bumpers until the premiere of ${epHead(next)}.` };
+    return (this._lead = { e, head: 'Bumper block', i: -1, k: -1, segs, ms: this.base - this.leadFrom, startMs: this.leadFrom, endMs: this.base });
+  }
+
   cycleMs(k) { let t = 0; for (let i = 0; i < this.def.episodes.length; i++) t += this.airing(k, i).ms; return t; }
 
   // The cycle containing t.
@@ -67,8 +86,10 @@ export class SeriesClock {
   // Airings overlapping [from, until), each with its start time.
   *airings(from, until) {
     if (this.before && from < this.base) {
-      for (const a of this.before.airings(from, Math.min(until, this.base)))
-        yield a.endMs > this.base ? { ...a, endMs: this.base } : a;
+      const cut = this.leadFrom || this.base;
+      if (from < cut) for (const a of this.before.airings(from, Math.min(until, cut)))
+        yield a.endMs > cut ? { ...a, endMs: cut } : a;
+      if (this.leadFrom && until > this.leadFrom) yield this.leadBlock();
       if (until <= this.base) return;
       from = this.base;
     }
@@ -89,7 +110,7 @@ export class SeriesClock {
   programs(ch, from, until) {
     const out = [];
     for (const a of this.airings(from, until))
-      out.push({ key: `${ch.id}@${a.startMs}`, title: this.def.name, head: epHead(a.e), sub: '', desc: a.e.desc || '', year: '',
+      out.push({ key: `${ch.id}@${a.startMs}`, title: this.def.name, head: a.head || epHead(a.e), sub: '', desc: a.e.desc || '', year: '',
                  startMs: a.startMs, endMs: a.endMs, videoId: a.e.id });
     return out;
   }

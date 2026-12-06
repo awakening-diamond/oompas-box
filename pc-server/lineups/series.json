@@ -1,7 +1,7 @@
 {
  "name": "Built-in series channels",
  "about": "Episodes play in order, by the clock. At each break (\"at\", seconds into the episode: the end of a part) a bumper from \"bumpers\" plays, picked at random but the same on every computer. Subtitles are in tv/subs/.",
- "updated": "2026-12-06T20:15:48Z",
+ "updated": "2026-12-06T20:31:16Z",
  "channels": [
   {
    "id": "lovecanyon",
@@ -11,7 +11,8 @@
    "list": "PLfnoM592izUo",
    "start": {
     "at": "2026-12-06T21:00:00Z",
-    "episode": "jYqlo7pLVcw"
+    "episode": "jYqlo7pLVcw",
+    "bumpersFrom": "2026-12-06T20:40:00Z"
    },
    "bumpers": {
     "list": "PLDmKnT-bSu48",
