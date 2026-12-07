@@ -1,7 +1,7 @@
 {
  "name": "Built-in series channels",
  "about": "Episodes play in order, by the clock. At each break (\"at\", seconds into the episode: the end of a part) a bumper from \"bumpers\" plays, picked at random but the same on every computer. Subtitles are in tv/subs/.",
- "updated": "2026-12-07T22:18:49Z",
+ "updated": "2026-12-07T22:58:37Z",
  "channels": [
   {
    "id": "lovecanyon",
@@ -156,6 +156,11 @@
      {
       "id": "U8zcJXdI7y0",
       "title": "Forever Rainbow Network - Whoa",
+      "dur": 60
+     },
+     {
+      "id": "GsBjMA1PNWg",
+      "title": "Forever Rainbow Network - So Blessed",
       "dur": 60
      }
     ]
@@ -654,6 +659,11 @@
      {
       "id": "U8zcJXdI7y0",
       "title": "Forever Rainbow Network - Whoa",
+      "dur": 60
+     },
+     {
+      "id": "GsBjMA1PNWg",
+      "title": "Forever Rainbow Network - So Blessed",
       "dur": 60
      }
     ]
