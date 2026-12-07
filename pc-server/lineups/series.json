@@ -1,7 +1,7 @@
 {
  "name": "Built-in series channels",
  "about": "Episodes play in order, by the clock. At each break (\"at\", seconds into the episode: the end of a part) a bumper from \"bumpers\" plays, picked at random but the same on every computer. Subtitles are in tv/subs/.",
- "updated": "2026-12-06T20:32:47Z",
+ "updated": "2026-12-07T18:43:25Z",
  "channels": [
   {
    "id": "lovecanyon",
@@ -447,6 +447,131 @@
       }
      ],
      "desc": "Melissa graduates, and they share a summer of rivers, fairs and her son B. Then the cracks show, and by October they're \"just friends now.\" The epilogue looks back over Bear's love life with a montage of Sage, Brandy, Laura and Melissa, as he reflects that people come into your life \"for a season and a reason.\" The show ends on his 2010 rainbow and the \"In memory of Paul 'Bear' Vasquez\" card."
+    }
+   ]
+  },
+  {
+   "id": "beartv",
+   "name": "BEARtv",
+   "dial": 57,
+   "bug": "beartv.png",
+   "list": "PLC1kwKz-ZcVU",
+   "show": "The Farmhand",
+   "bumpers": {
+    "list": "PLDmKnT-bSu48",
+    "slot": 60,
+    "videos": [
+     {
+      "id": "6mkOtX27PHE",
+      "title": "Forever Rainbow Bumper - QR1",
+      "dur": 60
+     },
+     {
+      "id": "6iu1A-iZl8o",
+      "title": "Forever Rainbow Network - Stay Cool",
+      "dur": 60
+     },
+     {
+      "id": "ZWtygc-nzm0",
+      "title": "Forever Rainbow Network - I'm a Legend",
+      "dur": 61
+     },
+     {
+      "id": "x5vKJ8ZS5h0",
+      "title": "Forever Rainbow Network - I'm a Legend (alt)",
+      "dur": 61
+     },
+     {
+      "id": "59eZrYxCqSc",
+      "title": "Forever Rainbow Network - Be Back Soon",
+      "dur": 60
+     },
+     {
+      "id": "V8Efx015Ly0",
+      "title": "Forever Rainbow Network - What Does It Mean? [end]",
+      "dur": 61
+     },
+     {
+      "id": "zZ7c1vFRyiU",
+      "title": "Forever Rainbow Network - Starting Soon [start]",
+      "dur": 61
+     },
+     {
+      "id": "G0PanOg586g",
+      "title": "Forever Rainbow Network - Sexy Mama",
+      "dur": 60
+     },
+     {
+      "id": "9g-fNQoIRac",
+      "title": "Forever Rainbow Network - Bearror 1",
+      "dur": 60
+     },
+     {
+      "id": "qpqSPkmGqLo",
+      "title": "Forever Rainbow Network - Takin It Easy",
+      "dur": 60
+     },
+     {
+      "id": "JPWb-jwYRDA",
+      "title": "Forever Rainbow Network - That's So Good",
+      "dur": 77
+     },
+     {
+      "id": "hfWPsXE6FR4",
+      "title": "Forever Rainbow Network - That's Trippy",
+      "dur": 77
+     },
+     {
+      "id": "midTelBRZkM",
+      "title": "Forever Rainbow Network - Thank You For Watching",
+      "dur": 60
+     },
+     {
+      "id": "utgawjizGBk",
+      "title": "Forever Rainbow Network - Yeah Haha",
+      "dur": 61
+     },
+     {
+      "id": "a26VBm81LgM",
+      "title": "Forever Rainbow Network - That's Trippy",
+      "dur": 60
+     },
+     {
+      "id": "LZwwGmr_YL4",
+      "title": "Forever Rainbow Network - Go With The Flow",
+      "dur": 60
+     },
+     {
+      "id": "a4eO9QC3ZAw",
+      "title": "Forever Rainbow Network - Follow the Rainbow",
+      "dur": 60
+     }
+    ]
+   },
+   "episodes": [
+    {
+     "id": "3wQicz7vB3Q",
+     "season": 1,
+     "episode": 1,
+     "title": "The Oak",
+     "dur": 1818.261,
+     "desc": "A giant oak crushed the corner of his house, and now it has to burn. Bear has worked this mountain since the 1980s, and he's living in constant pain. He takes on the tree, a sinking house and surgery all in the same year."
+    },
+    {
+     "id": "HseFo4VnsnM",
+     "season": 1,
+     "episode": 2,
+     "title": "Breaking Ground",
+     "dur": 1984.377,
+     "desc": "Can one man build a farm on a dry mountain? Bear's dream water tank finally goes online. Two days later, the Carstens Fire burns the Double Rainbow mountain on Father's Day. (2011–2013)"
+    },
+    {
+     "id": "Uj_iwFlno44",
+     "season": 1,
+     "episode": 3,
+     "title": "The Crew",
+     "dur": 1949.059,
+     "desc": "Bear opens his mountain to volunteers from around the world to build an eco-village. Then the builders party, someone breaks an ankle and the partnership goes sour. A new crew finally finishes the toilet, just in time for the rain to take down a wall. (2014)"
     }
    ]
   }

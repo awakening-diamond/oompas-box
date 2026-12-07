@@ -1,3 +1,12 @@
+## OOMPAS Box 1.4.11
+
+- New channel **57: BEARtv**, with Bear's own home-and-land shows. First up: **The Farmhand**, all three episodes in
+  order, around the clock, with a bumper between episodes. The guide shows each episode's description.
+
+## OOMPAS Box 1.4.10
+
+- Love Canyon (channel 62) has a new animated corner logo.
+
 ## OOMPAS Box 1.4.9
 
 - Love Canyon: a **bumper block** from 1:40 pm MST leads into the Season 3 premiere at 2:00 pm (December 6).

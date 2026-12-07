@@ -77,7 +77,8 @@ async function tune(dial, opts = {}) {
   if (S.cur && S.cur.dial !== c.dial) S.prev = S.cur.dial;
   S.cur = c;
   const bug = $('#bug');
-  if (c.bug) { if (bug.getAttribute('src') !== c.bug) bug.src = c.bug; bug.hidden = false; } else bug.hidden = true;
+  bug.onerror ??= () => { bug.dataset.bad = bug.getAttribute('src'); bug.hidden = true; };   // a logo this engine doesn't have yet: no broken image
+  if (c.bug) { if (bug.getAttribute('src') !== c.bug) bug.src = c.bug; bug.hidden = bug.dataset.bad === c.bug; } else bug.hidden = true;
   const seq = ++tuneSeq;
   stopPlayer();
   $('#nosignal').hidden = true;

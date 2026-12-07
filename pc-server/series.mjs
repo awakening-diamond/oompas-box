@@ -105,12 +105,13 @@ export class SeriesClock {
     }
   }
 
-  // Guide listings: one per episode (its bumpers included). The grid shows the series' name (title); the
+  // Guide listings: one per episode (its bumpers included). The grid shows the show's name (title: "show" on the
+  // episode or the channel, else the channel's name); the
   // guide's top panel shows the episode (head) and its description (desc).
   programs(ch, from, until) {
     const out = [];
     for (const a of this.airings(from, until))
-      out.push({ key: `${ch.id}@${a.startMs}`, title: this.def.name, head: a.head || epHead(a.e), sub: '', desc: a.e.desc || '', year: '',
+      out.push({ key: `${ch.id}@${a.startMs}`, title: a.e.show || this.def.show || this.def.name, head: a.head || epHead(a.e), sub: '', desc: a.e.desc || '', year: '',
                  startMs: a.startMs, endMs: a.endMs, videoId: a.e.id });
     return out;
   }

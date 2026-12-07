@@ -33,6 +33,7 @@ button { font: inherit; }
 #bug { position: absolute; right: 4%; bottom: 5%; width: 19%; max-width: 300px; opacity: .55; pointer-events: none;
        filter: drop-shadow(0 0 2px rgba(0, 0, 0, .55)); }
 #bug[src$=".gif"] { image-rendering: pixelated; width: 9.5%; }   /* pixel-art logos (Love Canyon's): crisp, and half the size */
+#bug[src$="/beartv.png"] { width: 14.25%; max-width: 225px; }   /* BEARtv's: a quarter smaller */
 /* Series channels: one player per video ("deck"), only the one on air shows (see playSeries in app.js). */
 #yt .deck { position: absolute; inset: 0; opacity: 0; }
 #yt .deck.on { opacity: 1; }
