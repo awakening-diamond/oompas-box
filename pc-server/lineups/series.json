@@ -1,7 +1,7 @@
 {
  "name": "Built-in series channels",
  "about": "Episodes play in order, by the clock. At each break (\"at\", seconds into the episode: the end of a part) a bumper from \"bumpers\" plays, picked at random but the same on every computer. Subtitles are in tv/subs/.",
- "updated": "2026-12-07T22:17:53Z",
+ "updated": "2026-12-07T22:18:49Z",
  "channels": [
   {
    "id": "lovecanyon",
@@ -146,6 +146,16 @@
      {
       "id": "Iarf-OM8-yE",
       "title": "Forever Rainbow Network - Beauty",
+      "dur": 60
+     },
+     {
+      "id": "OVoQSB-0gVY",
+      "title": "Forever Rainbow Network - Bear's Tarot",
+      "dur": 60
+     },
+     {
+      "id": "U8zcJXdI7y0",
+      "title": "Forever Rainbow Network - Whoa",
       "dur": 60
      }
     ]
@@ -634,6 +644,16 @@
      {
       "id": "Iarf-OM8-yE",
       "title": "Forever Rainbow Network - Beauty",
+      "dur": 60
+     },
+     {
+      "id": "OVoQSB-0gVY",
+      "title": "Forever Rainbow Network - Bear's Tarot",
+      "dur": 60
+     },
+     {
+      "id": "U8zcJXdI7y0",
+      "title": "Forever Rainbow Network - Whoa",
       "dur": 60
      }
     ]

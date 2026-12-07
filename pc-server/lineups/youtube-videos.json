@@ -1,12 +1,17 @@
 {
  "name": "Built-in YouTube channel videos",
- "updated": "2026-12-04T18:06:21.798Z",
+ "updated": "2026-12-07T22:18:48.493Z",
  "source": "YouTube Data API",
  "channels": {
   "@Hungrybear9562": {
    "list": "UUTyFi_QGObn2xEzasG_zR8Q",
    "title": "Yosemitebear62",
    "videos": [
+    {
+     "id": "bYgYxk12eq8",
+     "title": "Mel Balian Yosemite 12 17",
+     "dur": 26
+    },
     {
      "id": "m5yuifRTgss",
      "title": "YARTS Yosemite Winter 18",
