@@ -1,7 +1,7 @@
 {
  "name": "Built-in series channels",
  "about": "Episodes play in order, by the clock. At each break (\"at\", seconds into the episode: the end of a part) a bumper from \"bumpers\" plays, picked at random but the same on every computer. Subtitles are in tv/subs/.",
- "updated": "2026-12-07T18:44:34Z",
+ "updated": "2026-12-07T22:17:53Z",
  "channels": [
   {
    "id": "lovecanyon",
@@ -645,6 +645,28 @@
      "episode": 1,
      "title": "The Oak",
      "dur": 1818.261,
+     "breaks": [
+      {
+       "at": 560.15,
+       "part": 2,
+       "name": ""
+      },
+      {
+       "at": 835.97,
+       "part": 3,
+       "name": ""
+      },
+      {
+       "at": 1109.46,
+       "part": 4,
+       "name": ""
+      },
+      {
+       "at": 1339.43,
+       "part": 5,
+       "name": ""
+      }
+     ],
      "desc": "A giant oak crushed the corner of his house, and now it has to burn. Bear has worked this mountain since the 1980s, and he's living in constant pain. He takes on the tree, a sinking house and surgery all in the same year."
     },
     {
@@ -653,6 +675,18 @@
      "episode": 2,
      "title": "Breaking Ground",
      "dur": 1984.377,
+     "breaks": [
+      {
+       "at": 949.25,
+       "part": 2,
+       "name": ""
+      },
+      {
+       "at": 1589.38,
+       "part": 3,
+       "name": ""
+      }
+     ],
      "desc": "Can one man build a farm on a dry mountain? Bear's dream water tank finally goes online. Two days later, the Carstens Fire burns the Double Rainbow mountain on Father's Day. (2011–2013)"
     },
     {
@@ -661,7 +695,149 @@
      "episode": 3,
      "title": "The Crew",
      "dur": 1949.059,
+     "breaks": [
+      {
+       "at": 739.15,
+       "part": 2,
+       "name": ""
+      },
+      {
+       "at": 938.62,
+       "part": 3,
+       "name": ""
+      },
+      {
+       "at": 1393.23,
+       "part": 4,
+       "name": ""
+      }
+     ],
      "desc": "Bear opens his mountain to volunteers from around the world to build an eco-village. Then the builders party, someone breaks an ankle and the partnership goes sour. A new crew finally finishes the toilet, just in time for the rain to take down a wall. (2014)"
+    },
+    {
+     "id": "fpfC_9e_Zi4",
+     "season": 1,
+     "episode": 4,
+     "title": "Tires & Showers",
+     "dur": 1645.6,
+     "breaks": [
+      {
+       "at": 916.76,
+       "part": 2,
+       "name": ""
+      },
+      {
+       "at": 1128.29,
+       "part": 3,
+       "name": ""
+      }
+     ],
+     "desc": "The mountain is coming down, and Bear's answer is old tires. A truckload of them becomes a tire wall. The hillside gets burned before fire season, and a volunteer builds a shower on tires. Then the storm hits. (2015)"
+    },
+    {
+     "id": "M0zMNFc1soU",
+     "season": 1,
+     "episode": 5,
+     "title": "Da Road",
+     "dur": 1563.633,
+     "breaks": [
+      {
+       "at": 736.62,
+       "part": 2,
+       "name": ""
+      },
+      {
+       "at": 1190.22,
+       "part": 3,
+       "name": ""
+      }
+     ],
+     "desc": "Grinding it out mostly alone. The volunteers stop coming, the pines start dying, smoke fills the valley and his body starts to quit, but the road still needs work. (2016–2018)"
+    },
+    {
+     "id": "i830Lf5LyKI",
+     "season": 1,
+     "episode": 6,
+     "title": "Fire Season",
+     "dur": 1750.867,
+     "breaks": [
+      {
+       "at": 546.81,
+       "part": 2,
+       "name": ""
+      },
+      {
+       "at": 917.13,
+       "part": 3,
+       "name": ""
+      },
+      {
+       "at": 1273.64,
+       "part": 4,
+       "name": ""
+      }
+     ],
+     "desc": "The Boyer Fire across the canyon, then the Ferguson Fire behind the mountain. Bear is home alone and slower on his feet. He leans on everything he's built over thirty years: cleared land, water tanks and the sprinklers he calls \"rain.\" (2018)"
+    },
+    {
+     "id": "W8_p0Jhq1BE",
+     "season": 1,
+     "episode": 7,
+     "title": "Briceburg",
+     "dur": 1484.7,
+     "breaks": [
+      {
+       "at": 341.71,
+       "part": 2,
+       "name": ""
+      },
+      {
+       "at": 562.28,
+       "part": 3,
+       "name": ""
+      },
+      {
+       "at": 765.52,
+       "part": 4,
+       "name": ""
+      },
+      {
+       "at": 1081.03,
+       "part": 5,
+       "name": ""
+      }
+     ],
+     "desc": "Fire tears through country that hasn't burned since 1924, in the same weeks Bear's legs stop holding him. His kids take over the burning while he runs it from his room. Then he has to leave the mountain he built by hand. (2019–2020)"
+    },
+    {
+     "id": "IY7QjQVHjmI",
+     "season": 1,
+     "episode": 8,
+     "title": "The Last Burn",
+     "dur": 1025.533,
+     "breaks": [
+      {
+       "at": 255.99,
+       "part": 2,
+       "name": ""
+      },
+      {
+       "at": 406.56,
+       "part": 3,
+       "name": ""
+      },
+      {
+       "at": 589.71,
+       "part": 4,
+       "name": ""
+      },
+      {
+       "at": 771.55,
+       "part": 5,
+       "name": ""
+      }
+     ],
+     "desc": "Bear moves into town but keeps driving back up to his dogs and his trees. On April 13, 2020, he runs one more burn on Yosemitebear Mountain. (2020)"
     }
    ]
   }
