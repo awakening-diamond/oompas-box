@@ -1,7 +1,7 @@
 {
  "name": "Built-in series channels",
  "about": "Episodes play in order, by the clock. At each break (\"at\", seconds into the episode: the end of a part) a bumper from \"bumpers\" plays, picked at random but the same on every computer. Subtitles are in tv/subs/.",
- "updated": "2026-12-08T21:26:52Z",
+ "updated": "2026-12-10T00:11:23Z",
  "channels": [
   {
    "id": "lovecanyon",
@@ -172,6 +172,36 @@
       "id": "DSF5-i6xy2o",
       "title": "Forever Rainbow Network - What Does It mean",
       "dur": 60
+     },
+     {
+      "id": "IG9utwxTurs",
+      "title": "Forever Rainbow Network - Yeah",
+      "dur": 61
+     },
+     {
+      "id": "hi7grUWJSCA",
+      "title": "Forever Rainbow Network - Lucky",
+      "dur": 60
+     },
+     {
+      "id": "NmmA5efrCNU",
+      "title": "Forever Rainbow Network - Yeah, Yeah, Yeah, Yeah",
+      "dur": 60
+     },
+     {
+      "id": "f_XbmjPSse8",
+      "title": "Forever Rainbow Network - Yeah, Okay, Yeah, I'm A Legend",
+      "dur": 60
+     },
+     {
+      "id": "zid6xaloRPY",
+      "title": "Forever Rainbow Network - End of the Rainbow",
+      "dur": 60
+     },
+     {
+      "id": "D7Oo3N51zJ8",
+      "title": "Forever Rainbow Network - This Is My Life",
+      "dur": 61
      }
     ]
    },
@@ -685,6 +715,36 @@
       "id": "DSF5-i6xy2o",
       "title": "Forever Rainbow Network - What Does It mean",
       "dur": 60
+     },
+     {
+      "id": "IG9utwxTurs",
+      "title": "Forever Rainbow Network - Yeah",
+      "dur": 61
+     },
+     {
+      "id": "hi7grUWJSCA",
+      "title": "Forever Rainbow Network - Lucky",
+      "dur": 60
+     },
+     {
+      "id": "NmmA5efrCNU",
+      "title": "Forever Rainbow Network - Yeah, Yeah, Yeah, Yeah",
+      "dur": 60
+     },
+     {
+      "id": "f_XbmjPSse8",
+      "title": "Forever Rainbow Network - Yeah, Okay, Yeah, I'm A Legend",
+      "dur": 60
+     },
+     {
+      "id": "zid6xaloRPY",
+      "title": "Forever Rainbow Network - End of the Rainbow",
+      "dur": 60
+     },
+     {
+      "id": "D7Oo3N51zJ8",
+      "title": "Forever Rainbow Network - This Is My Life",
+      "dur": 61
      }
     ]
    },
