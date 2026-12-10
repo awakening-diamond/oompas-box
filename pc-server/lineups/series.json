@@ -1,7 +1,7 @@
 {
  "name": "Built-in series channels",
  "about": "Episodes play in order, by the clock. At each break (\"at\", seconds into the episode: the end of a part) a bumper from \"bumpers\" plays, picked at random but the same on every computer. Subtitles are in tv/subs/.",
- "updated": "2026-12-10T00:11:23Z",
+ "updated": "2026-12-10T18:33:12Z",
  "channels": [
   {
    "id": "lovecanyon",
@@ -948,6 +948,442 @@
       }
      ],
      "desc": "Bear moves into town but keeps driving back up to his dogs and his trees. On April 13, 2020, he runs one more burn on Yosemitebear Mountain. (2020)"
+    }
+   ]
+  },
+  {
+   "id": "rainbowhits",
+   "name": "Rainbow Hits 1",
+   "dial": 49,
+   "bug": "rainbow-hits.gif",
+   "list": "PLBB2iWQGCU-E",
+   "show": "The Double Rainbow House",
+   "bumpers": {
+    "list": "PLDmKnT-bSu48",
+    "slot": 60,
+    "videos": [
+     {
+      "id": "6mkOtX27PHE",
+      "title": "Forever Rainbow Bumper - QR1",
+      "dur": 60
+     },
+     {
+      "id": "6iu1A-iZl8o",
+      "title": "Forever Rainbow Network - Stay Cool",
+      "dur": 60
+     },
+     {
+      "id": "ZWtygc-nzm0",
+      "title": "Forever Rainbow Network - I'm a Legend",
+      "dur": 61
+     },
+     {
+      "id": "x5vKJ8ZS5h0",
+      "title": "Forever Rainbow Network - I'm a Legend (alt)",
+      "dur": 61
+     },
+     {
+      "id": "59eZrYxCqSc",
+      "title": "Forever Rainbow Network - Be Back Soon",
+      "dur": 60
+     },
+     {
+      "id": "V8Efx015Ly0",
+      "title": "Forever Rainbow Network - What Does It Mean? [end]",
+      "dur": 61
+     },
+     {
+      "id": "zZ7c1vFRyiU",
+      "title": "Forever Rainbow Network - Starting Soon [start]",
+      "dur": 61
+     },
+     {
+      "id": "G0PanOg586g",
+      "title": "Forever Rainbow Network - Sexy Mama",
+      "dur": 60
+     },
+     {
+      "id": "9g-fNQoIRac",
+      "title": "Forever Rainbow Network - Bearror 1",
+      "dur": 60
+     },
+     {
+      "id": "qpqSPkmGqLo",
+      "title": "Forever Rainbow Network - Takin It Easy",
+      "dur": 60
+     },
+     {
+      "id": "JPWb-jwYRDA",
+      "title": "Forever Rainbow Network - That's So Good",
+      "dur": 77
+     },
+     {
+      "id": "hfWPsXE6FR4",
+      "title": "Forever Rainbow Network - That's Trippy",
+      "dur": 77
+     },
+     {
+      "id": "midTelBRZkM",
+      "title": "Forever Rainbow Network - Thank You For Watching",
+      "dur": 60
+     },
+     {
+      "id": "utgawjizGBk",
+      "title": "Forever Rainbow Network - Yeah Haha",
+      "dur": 61
+     },
+     {
+      "id": "a26VBm81LgM",
+      "title": "Forever Rainbow Network - That's Trippy",
+      "dur": 60
+     },
+     {
+      "id": "LZwwGmr_YL4",
+      "title": "Forever Rainbow Network - Go With The Flow",
+      "dur": 60
+     },
+     {
+      "id": "a4eO9QC3ZAw",
+      "title": "Forever Rainbow Network - Follow the Rainbow",
+      "dur": 60
+     },
+     {
+      "id": "oRoxumVQ1rA",
+      "title": "Forever Rainbow Network - Feel It's Glow",
+      "dur": 61
+     },
+     {
+      "id": "Do-EZZqnhjk",
+      "title": "Forever Rainbow Network - Smoke Break",
+      "dur": 60
+     },
+     {
+      "id": "PhtfLZF8mtc",
+      "title": "Forever Rainbow Network - This Is My Life",
+      "dur": 60
+     },
+     {
+      "id": "TWrO4Ql3jQg",
+      "title": "Forever Rainbow Network - Fame",
+      "dur": 60
+     },
+     {
+      "id": "8f-CnKd5GjI",
+      "title": "Forever Rainbow Network - Tresspassers at Mariposa Hideout",
+      "dur": 60
+     },
+     {
+      "id": "r0mBVhuN4gY",
+      "title": "Forever Rainbow Network - Free Speech 1",
+      "dur": 60
+     },
+     {
+      "id": "1AnQX2CEpu8",
+      "title": "Forever Rainbow Network - Free Speech 2",
+      "dur": 60
+     },
+     {
+      "id": "dq4P61d-4CI",
+      "title": "Forever Rainbow Network - Bear Fan Mariposa Hideout",
+      "dur": 60
+     },
+     {
+      "id": "Iarf-OM8-yE",
+      "title": "Forever Rainbow Network - Beauty",
+      "dur": 60
+     },
+     {
+      "id": "OVoQSB-0gVY",
+      "title": "Forever Rainbow Network - Bear's Tarot",
+      "dur": 60
+     },
+     {
+      "id": "U8zcJXdI7y0",
+      "title": "Forever Rainbow Network - Whoa",
+      "dur": 60
+     },
+     {
+      "id": "GsBjMA1PNWg",
+      "title": "Forever Rainbow Network - So Blessed",
+      "dur": 60
+     },
+     {
+      "id": "sSwKCyodwrg",
+      "title": "Forever Rainbow Network - My Home",
+      "dur": 60
+     },
+     {
+      "id": "DSF5-i6xy2o",
+      "title": "Forever Rainbow Network - What Does It mean",
+      "dur": 60
+     },
+     {
+      "id": "IG9utwxTurs",
+      "title": "Forever Rainbow Network - Yeah",
+      "dur": 61
+     },
+     {
+      "id": "hi7grUWJSCA",
+      "title": "Forever Rainbow Network - Lucky",
+      "dur": 60
+     },
+     {
+      "id": "NmmA5efrCNU",
+      "title": "Forever Rainbow Network - Yeah, Yeah, Yeah, Yeah",
+      "dur": 60
+     },
+     {
+      "id": "f_XbmjPSse8",
+      "title": "Forever Rainbow Network - Yeah, Okay, Yeah, I'm A Legend",
+      "dur": 60
+     },
+     {
+      "id": "zid6xaloRPY",
+      "title": "Forever Rainbow Network - End of the Rainbow",
+      "dur": 60
+     },
+     {
+      "id": "D7Oo3N51zJ8",
+      "title": "Forever Rainbow Network - This Is My Life",
+      "dur": 61
+     }
+    ]
+   },
+   "episodes": [
+    {
+     "id": "kIf0XucHHS8",
+     "season": 1,
+     "episode": 1,
+     "title": "The Cult",
+     "dur": 2254.448,
+     "breaks": [
+      {
+       "at": 502.24,
+       "part": 2,
+       "name": ""
+      },
+      {
+       "at": 1102.77,
+       "part": 3,
+       "name": ""
+      },
+      {
+       "at": 1676.87,
+       "part": 4,
+       "name": ""
+      },
+      {
+       "at": 2209.53,
+       "part": 5,
+       "name": ""
+      }
+     ],
+     "desc": "Spring 2013. A religious group living on Bear's land brings a leader, a deal over money and a garden that never gets planted. When the group leaves for Modesto, Bear says he was cheated out of $600, and a meeting with his daughter Irene ends under a double rainbow over the front yard. Then on Father's Day the mountain catches fire."
+    },
+    {
+     "id": "RpeHcG_Q3io",
+     "season": 1,
+     "episode": 2,
+     "title": "Sage",
+     "dur": 2345.354,
+     "breaks": [
+      {
+       "at": 585.69,
+       "part": 2,
+       "name": ""
+      },
+      {
+       "at": 1117.94,
+       "part": 3,
+       "name": ""
+      },
+      {
+       "at": 1624.31,
+       "part": 4,
+       "name": ""
+      },
+      {
+       "at": 2285.47,
+       "part": 5,
+       "name": ""
+      }
+     ],
+     "desc": "Bear meets Sage, the woman he calls his soulmate. From New Zealand to Harbin Hot Springs and Half Moon Bay, they fight about monogamy, a painting and a ring, and Bear makes a New Year's plea. Meanwhile a stalker harasses Bear by phone. Four years later Sage comes back, and so do the old fights."
+    },
+    {
+     "id": "Et4qYcwVr_w",
+     "season": 1,
+     "episode": 3,
+     "title": "Moving Out",
+     "dur": 2293.829,
+     "breaks": [
+      {
+       "at": 587.35,
+       "part": 2,
+       "name": ""
+      },
+      {
+       "at": 1175.81,
+       "part": 3,
+       "name": ""
+      },
+      {
+       "at": 1666.27,
+       "part": 4,
+       "name": ""
+      },
+      {
+       "at": 2256.87,
+       "part": 5,
+       "name": ""
+      }
+     ],
+     "desc": "Bear and Brandy go on a first date, and she moves in that same week. They set rules for an open relationship. Then come the rough patches, the dishes, the breakup and moving day on March 3, 2014. The episode ends with Bear's 35-minute meltdown on camera, and Brandy tells her side."
+    },
+    {
+     "id": "yN99fGSX0HE",
+     "season": 1,
+     "episode": 4,
+     "title": "Thought Police, Part 1",
+     "dur": 2292.227,
+     "breaks": [
+      {
+       "at": 793.25,
+       "part": 2,
+       "name": ""
+      },
+      {
+       "at": 1291.39,
+       "part": 3,
+       "name": ""
+      },
+      {
+       "at": 1687.25,
+       "part": 4,
+       "name": ""
+      },
+      {
+       "at": 2237.55,
+       "part": 5,
+       "name": ""
+      }
+     ],
+     "desc": "Laura comes to the farm as a volunteer, and Bear falls hard: the couch, the Ferris wheel, the late-night fights. On October 22 he drives her to the bus stop for what is supposed to be her last night. Four days later she comes back. Then fire season and the fire tax hit the mountain, and the couple goes to therapy. On November 25, 2014, Laura reads Bear something off a screen."
+    },
+    {
+     "id": "wEJDn_blH8c",
+     "season": 1,
+     "episode": 5,
+     "title": "Thought Police, Part 2",
+     "dur": 2221.545,
+     "breaks": [
+      {
+       "at": 532.94,
+       "part": 2,
+       "name": ""
+      },
+      {
+       "at": 1061.87,
+       "part": 3,
+       "name": ""
+      },
+      {
+       "at": 1538.7,
+       "part": 4,
+       "name": ""
+      },
+      {
+       "at": 2164.59,
+       "part": 5,
+       "name": ""
+      }
+     ],
+     "desc": "Three cameras roll on an argument in the living room the next day. Laura answers in a vlog of her own. Thanksgiving brings a long talk over the stuffing, and more talks follow the day after. Three weeks later a rainbow shows up on the drive to the county. Bear admits, \"I can get very mean when I'm angry.\""
+    },
+    {
+     "id": "mme0O4mkBtc",
+     "season": 1,
+     "episode": 6,
+     "title": "Driving Laura Away",
+     "dur": 2387.638,
+     "breaks": [
+      {
+       "at": 481.16,
+       "part": 2,
+       "name": ""
+      },
+      {
+       "at": 1231.29,
+       "part": 3,
+       "name": ""
+      },
+      {
+       "at": 1694.97,
+       "part": 4,
+       "name": ""
+      },
+      {
+       "at": 2343.23,
+       "part": 5,
+       "name": ""
+      }
+     ],
+     "desc": "Bear calls Laura the best girlfriend in the world, until he tells her he can't be with her. After a talk in the front yard and the Mariposa Butterfly Festival, he drives her to the Amtrak, and that video ends up on the front page of Reddit. Meg the Workaway volunteer arrives with a storm eight days later and takes the road to Mammoth with Bear. Laura walks across Europe. By Christmas Eve, Bear says it: \"I miss Laura so much.\""
+    },
+    {
+     "id": "hgDYS2G-yLo",
+     "season": 1,
+     "episode": 7,
+     "title": "Bear vs. Everybody",
+     "dur": 2485.626,
+     "breaks": [
+      {
+       "at": 434.91,
+       "part": 2,
+       "name": ""
+      },
+      {
+       "at": 981.59,
+       "part": 3,
+       "name": ""
+      },
+      {
+       "at": 1633.29,
+       "part": 4,
+       "name": ""
+      },
+      {
+       "at": 2436.33,
+       "part": 5,
+       "name": ""
+      }
+     ],
+     "desc": "Double Rainbow goes viral, and Bear ends up on Jimmy Kimmel Live. Then come a Twitter impostor, a video thief, the trolls, DMCA takedowns and fair use, and run-ins with New Balance, Disney, YouTube and the county. Along the way there's VidCon, an open casting call for The Biggest Loser, Tosh and the Hollywood Roosevelt. Ten years of fame, and Bear never stopped fighting."
+    },
+    {
+     "id": "sFWuwxPC5gk",
+     "season": 1,
+     "episode": 8,
+     "title": "The Squatter",
+     "dur": 2461.756,
+     "breaks": [
+      {
+       "at": 471.17,
+       "part": 2,
+       "name": ""
+      },
+      {
+       "at": 860.56,
+       "part": 3,
+       "name": ""
+      },
+      {
+       "at": 1581.96,
+       "part": 4,
+       "name": ""
+      }
+     ],
+     "desc": "Summer 2017 is Bear's \"hell\": a hospital stay, cousin Danny, and Grace, the house-sitter who looked after the land while he was gone. Then \"You are trespassing.\" Next comes the Florida Folly in Cape Coral, a rattlesnake, and \"the worst mom in the world.\" Back home a young man with a trailer has moved onto the land, and there's a dog, a water line, accusations, criminal charges and a jury trial that never comes. The finale closes on Bear's ten-year vlogs."
     }
    ]
   }

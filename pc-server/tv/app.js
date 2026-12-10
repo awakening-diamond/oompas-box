@@ -261,7 +261,7 @@ async function levelYt(p, videoId, seq) {
 }
 function stopYt() {
   clearTimeout(ytTimer); clearInterval(ytTick);
-  S.ytOwnSubs = false; $('#subs').hidden = true; $('#subs').textContent = '';
+  S.ytOwnSubs = false; $('#subs').hidden = true; $('#subs').textContent = ''; $('#bcount').hidden = true;
   for (const d of S.ytDecks?.values() || []) { if (d.p !== S.yt) try { d.p.destroy(); } catch {} }   // series decks (playSeries)
   S.ytDecks = null;
   if (S.yt) { try { S.yt.destroy(); } catch {} S.yt = null; }
@@ -351,7 +351,7 @@ async function playSeries(first, seq, Y) {
   $('#yt').innerHTML = '';
   S.ytOwnSubs = true;
   S.ytDecks = new Set();
-  const subsEl = $('#subs');
+  const subsEl = $('#subs'), countEl = $('#bcount');
   const pieceStart = pc => pc.endMs - (pc.cutAt - pc.from) * 1000;
   const startOf = pc => {
     if (pc.bumper) {   // a bumper fills its slot (played again if it's short), so join it where it would be
@@ -407,7 +407,7 @@ async function playSeries(first, seq, Y) {
       if (!live()) return;
       // The old player goes before the new one starts (see above).
       const old = cur;
-      cur = null; S.yt = null; subsEl.hidden = true;
+      cur = null; S.yt = null; subsEl.hidden = true; countEl.hidden = true;
       try { old.p.pauseVideo(); } catch {}
       drop(old);
       if (!n || clock() - pieceStart(n) > 20000) return retune(0);   // far behind (a long stall): back to the schedule
@@ -430,6 +430,11 @@ async function playSeries(first, seq, Y) {
     const txt = ccOn() && !switching ? cueAt(cues, t)?.text || '' : '';
     if (subsEl.textContent !== txt) subsEl.textContent = txt;
     subsEl.hidden = !txt;
+    // During a bumper: how long until the show is back.
+    const left = pc.bumper && !switching ? Math.max(0, Math.ceil((pc.endMs - clock()) / 1000)) : -1;
+    const ct = left >= 0 ? `Back in ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : '';
+    if (countEl.textContent !== ct) countEl.textContent = ct;
+    countEl.hidden = !ct;
     if (switching) return;
     // A bumper runs until its slot is over: if the video ends first it plays again.
     if (pc.bumper) {

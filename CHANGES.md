@@ -1,3 +1,9 @@
+## OOMPAS Box 1.4.12
+
+- New channel **49: Rainbow Hits 1**, with **The Double Rainbow House**: all eight episodes in order, around the clock,
+  with bumpers in the breaks and between episodes. The guide shows each episode's description.
+- During bumpers on the series channels (49, 57 and 62), a timer at the top right shows how long until the show is back.
+
 ## OOMPAS Box 1.4.11
 
 - New channel **57: BEARtv**, with Bear's own home-and-land shows. First up: **The Farmhand**, all three episodes in
