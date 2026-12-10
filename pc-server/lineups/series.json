@@ -1,7 +1,7 @@
 {
  "name": "Built-in series channels",
  "about": "Episodes play in order, by the clock. At each break (\"at\", seconds into the episode: the end of a part) a bumper from \"bumpers\" plays, picked at random but the same on every computer. Subtitles are in tv/subs/.",
- "updated": "2026-12-10T18:33:12Z",
+ "updated": "2026-12-10T18:36:08Z",
  "channels": [
   {
    "id": "lovecanyon",
@@ -202,6 +202,16 @@
       "id": "D7Oo3N51zJ8",
       "title": "Forever Rainbow Network - This Is My Life",
       "dur": 61
+     },
+     {
+      "id": "yMdrUEFdlaQ",
+      "title": "Forever Rainbow Network - Legends Never Die",
+      "dur": 60
+     },
+     {
+      "id": "J-4FZKdmwqg",
+      "title": "Forever Rainbow Network - See You In Another Life",
+      "dur": 60
      }
     ]
    },
@@ -745,6 +755,16 @@
       "id": "D7Oo3N51zJ8",
       "title": "Forever Rainbow Network - This Is My Life",
       "dur": 61
+     },
+     {
+      "id": "yMdrUEFdlaQ",
+      "title": "Forever Rainbow Network - Legends Never Die",
+      "dur": 60
+     },
+     {
+      "id": "J-4FZKdmwqg",
+      "title": "Forever Rainbow Network - See You In Another Life",
+      "dur": 60
      }
     ]
    },
@@ -1146,6 +1166,16 @@
       "id": "D7Oo3N51zJ8",
       "title": "Forever Rainbow Network - This Is My Life",
       "dur": 61
+     },
+     {
+      "id": "yMdrUEFdlaQ",
+      "title": "Forever Rainbow Network - Legends Never Die",
+      "dur": 60
+     },
+     {
+      "id": "J-4FZKdmwqg",
+      "title": "Forever Rainbow Network - See You In Another Life",
+      "dur": 60
      }
     ]
    },

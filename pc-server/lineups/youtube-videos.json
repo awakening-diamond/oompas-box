@@ -1,12 +1,17 @@
 {
  "name": "Built-in YouTube channel videos",
- "updated": "2026-12-10T00:11:23.098Z",
+ "updated": "2026-12-10T18:36:07.547Z",
  "source": "YouTube Data API",
  "channels": {
   "@Hungrybear9562": {
    "list": "UUTyFi_QGObn2xEzasG_zR8Q",
    "title": "Yosemitebear62",
    "videos": [
+    {
+     "id": "KLhdJPiwfas",
+     "title": "Bear Up Close 12 16",
+     "dur": 127
+    },
     {
      "id": "T4eZxOtIE8A",
      "title": "Merced Great Blue Heron 12 16",
