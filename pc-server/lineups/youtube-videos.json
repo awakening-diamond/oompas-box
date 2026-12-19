@@ -1,12 +1,17 @@
 {
  "name": "Built-in YouTube channel videos",
- "updated": "2026-12-17T15:52:08.829Z",
+ "updated": "2026-12-19T15:02:12.314Z",
  "source": "YouTube Data API",
  "channels": {
   "@Hungrybear9562": {
    "list": "UUTyFi_QGObn2xEzasG_zR8Q",
    "title": "Yosemitebear62",
    "videos": [
+    {
+     "id": "E6tzjqu6T2k",
+     "title": "Front Yard Sunset 12 18",
+     "dur": 3294
+    },
     {
      "id": "YOzaU-lMtQs",
      "title": "15 Minutes Sunset Front Yard 12 16",
